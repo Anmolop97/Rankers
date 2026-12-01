@@ -38,23 +38,23 @@ function selectGraph1Obs(choice) {
 
       if (btnAll) {
         btnAll.className = choice === 'all'
-          ? "px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-semibold text-[11px] transition"
-          : "px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-medium text-[11px] transition";
+          ? "px-2.5 py-1 rounded-md bg-[#1D4ED8] text-white font-semibold text-[11px] transition"
+          : "px-2.5 py-1 rounded-md bg-[#ECEAE2] hover:bg-[#E2DFD5] text-[#18181B] border border-[#D6D3C9] font-medium text-[11px] transition";
       }
 
       if (btnStd) {
         btnStd.className = choice === 'standards'
-          ? "px-2.5 py-1 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/30 font-semibold text-[11px] transition"
-          : "px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-medium text-[11px] transition";
+          ? "px-2.5 py-1 rounded-md bg-[#18181B] text-white font-semibold text-[11px] transition"
+          : "px-2.5 py-1 rounded-md bg-[#ECEAE2] hover:bg-[#E2DFD5] text-[#18181B] border border-[#D6D3C9] font-medium text-[11px] transition";
       }
 
       SOLVER_MEMORY.points.forEach(pt => {
         const chip = document.getElementById(`obs-chip-${pt.no}`);
         if (chip) {
           if (choice === pt.no) {
-            chip.className = "px-2.5 py-1 text-xs rounded-lg bg-emerald-600 text-white font-bold border border-emerald-400 shadow-md transition flex items-center gap-1.5";
+            chip.className = "px-2.5 py-1 text-xs rounded-md bg-[#1D4ED8] text-white font-semibold border border-[#1D4ED8] transition flex items-center gap-1.5";
           } else {
-            chip.className = "px-2.5 py-1 text-xs rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 font-medium transition flex items-center gap-1.5";
+            chip.className = "px-2.5 py-1 text-xs rounded-md bg-[#F5F4EF] hover:bg-[#ECEAE2] text-[#18181B] border border-[#D6D3C9] font-medium transition flex items-center gap-1.5";
           }
         }
       });
@@ -94,8 +94,8 @@ function selectGraph1Obs(choice) {
         const btn = document.createElement('button');
         btn.id = `obs-chip-${pt.no}`;
         btn.onclick = () => selectGraph1Obs(pt.no);
-        btn.className = "px-2.5 py-1 text-xs rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 font-medium transition flex items-center gap-1.5";
-        btn.innerHTML = `<span class="text-rose-400 font-bold">P${pt.no}</span><span>${pt.ratio.toFixed(2)} &rarr; ${pt.t}K</span>`;
+        btn.className = "px-2.5 py-1 text-xs rounded-md bg-[#F5F4EF] hover:bg-[#ECEAE2] text-[#18181B] border border-[#D6D3C9] font-medium transition flex items-center gap-1.5";
+        btn.innerHTML = `<span class="text-[#1D4ED8] font-bold">P${pt.no}</span><span>${pt.ratio.toFixed(2)} &rarr; ${pt.t}K</span>`;
         cont.appendChild(btn);
       });
     }

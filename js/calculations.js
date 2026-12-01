@@ -32,14 +32,14 @@ function executeCalculation() {
       const badge = document.getElementById('quality-badge');
       if (badge) {
         if (percentageError < 10) {
-          badge.innerText = 'Grade A+ (Optimal)';
-          badge.className = 'text-sm px-4 py-2 rounded-xl bg-emerald-500/20 text-emerald-300 font-extrabold uppercase border border-emerald-500/30';
+          badge.innerText = 'Optimal (< 10%)';
+          badge.className = 'text-xs px-2.5 py-1 rounded-md bg-[#EFF6FF] text-[#1D4ED8] font-semibold border border-[#BFDBFE]';
         } else if (percentageError < 25) {
-          badge.innerText = 'Grade A (Good Lab Standard)';
-          badge.className = 'text-sm px-4 py-2 rounded-xl bg-blue-500/20 text-blue-300 font-extrabold uppercase border border-blue-500/30';
+          badge.innerText = 'Lab Standard';
+          badge.className = 'text-xs px-2.5 py-1 rounded-md bg-[#ECEAE2] text-[#18181B] font-semibold border border-[#D6D3C9]';
         } else {
-          badge.innerText = 'Warning: High Error';
-          badge.className = 'text-sm px-4 py-2 rounded-xl bg-amber-500/20 text-amber-300 font-extrabold uppercase border border-amber-500/30';
+          badge.innerText = 'High Error';
+          badge.className = 'text-xs px-2.5 py-1 rounded-md bg-[#FEF3C7] text-[#92400E] font-semibold border border-[#FDE68A]';
         }
       }
 
@@ -160,17 +160,17 @@ RESULTS:
       tbody.innerHTML = '';
       SOLVER_MEMORY.points.forEach(pt => {
         const tr = document.createElement('tr');
-        tr.className = "hover:bg-slate-800/40 transition";
+        tr.className = "hover:bg-[#F5F4EF] transition";
         tr.innerHTML = `
-          <td class="py-2 px-2 text-slate-400 font-bold">${pt.no}</td>
+          <td class="py-2 px-2 text-[#57534E] font-bold">${pt.no}</td>
           <td class="py-2 px-2">${pt.vf.toFixed(2)}</td>
           <td class="py-2 px-2">${pt.if.toFixed(3)}</td>
           <td class="py-2 px-2">${pt.rt.toFixed(3)}</td>
           <td class="py-2 px-2">${pt.ratio.toFixed(3)}</td>
-          <td class="py-2 px-2 text-amber-300 font-bold">${pt.t}</td>
+          <td class="py-2 px-2 text-[#18181B] font-bold">${pt.t}</td>
           <td class="py-2 px-2">${pt.p.toFixed(4)}</td>
-          <td class="py-2 px-2 bg-emerald-950/20 text-emerald-300 font-semibold">${pt.logT.toFixed(2)}</td>
-          <td class="py-2 px-2 bg-emerald-950/20 text-emerald-300 font-semibold">${pt.logP.toFixed(2)}</td>
+          <td class="py-2 px-2 bg-[#EFF6FF] text-[#1D4ED8] font-semibold">${pt.logT.toFixed(2)}</td>
+          <td class="py-2 px-2 bg-[#EFF6FF] text-[#1D4ED8] font-semibold">${pt.logP.toFixed(2)}</td>
         `;
         tbody.appendChild(tr);
       });

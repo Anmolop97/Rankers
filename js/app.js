@@ -1,5 +1,6 @@
 // MAIN APPLICATION ENGINE: State, Navigation, Pan/Zoom & Event Listeners
 
+var activeExperiment = 'exp5'; // 'exp5' or 'exp6'
 var activeGraph = 'graph2'; // 'graph1' or 'graph2'
     var graph1SelectedObs = 'all'; // 'all', 'standards', or 1..12
     var snapToGrid = true;
@@ -136,8 +137,8 @@ function resetZoom() {
       const hint = document.getElementById('hint-text');
 
       if (g === 'graph1') {
-        btnG1.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition bg-emerald-600 text-white shadow-lg shadow-emerald-600/30 border border-emerald-400/30";
-        btnG2.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white border border-slate-700";
+        btnG1.className = "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-2 transition bg-[#1D4ED8] text-white shadow-sm";
+        btnG2.className = "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium flex items-center gap-2 transition bg-[#ECEAE2] text-[#18181B] hover:bg-[#E2DFD5] border border-[#D6D3C9]";
         badge.innerText = "Graph I Active";
         title.innerHTML = `<i data-lucide="spline" class="w-4 h-4 text-emerald-400"></i><span>Graph I: R<sub>T</sub>/R<sub>300</sub> vs T (Temp Calibration Curve)</span>`;
         sub.innerText = "Scale: 1 cm = 1.0 unit on X-axis (RT / R300) • 1 cm = 200 K on Y-axis (Filament Temp T)";
@@ -154,8 +155,8 @@ function resetZoom() {
         const curZoomPct = Math.round((defaultSpan / curSpan) * 100);
         document.getElementById('zoom-level-text').innerText = `${curZoomPct}%`;
       } else {
-        btnG2.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition bg-emerald-600 text-white shadow-lg shadow-emerald-600/30 border border-emerald-400/30";
-        btnG1.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white border border-slate-700";
+        btnG2.className = "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-2 transition bg-[#1D4ED8] text-white shadow-sm";
+        btnG1.className = "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium flex items-center gap-2 transition bg-[#ECEAE2] text-[#18181B] hover:bg-[#E2DFD5] border border-[#D6D3C9]";
         badge.innerText = "Graph II Active";
         title.innerHTML = `<i data-lucide="line-chart" class="w-4 h-4 text-emerald-400"></i><span>Graph II: Log P vs Log T (Drag Points A &amp; B)</span>`;
         sub.innerText = "Scale: 1 cm = 0.1 on X-axis (±Log T) • 1 cm = 0.2 on Y-axis (±Log P)";
@@ -203,22 +204,79 @@ function toggleSnap() {
       snapToGrid = !snapToGrid;
       document.getElementById('snap-status').innerText = snapToGrid ? 'ON' : 'OFF';
       document.getElementById('snap-toggle-btn').className = snapToGrid 
-        ? "px-2.5 py-1 text-xs rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 transition flex items-center gap-1 font-medium"
-        : "px-2.5 py-1 text-xs rounded-lg bg-slate-800 text-slate-400 border border-slate-700 transition flex items-center gap-1 font-medium";
+        ? "px-2.5 py-1 text-xs rounded-lg bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE] transition flex items-center gap-1 font-semibold"
+        : "px-2.5 py-1 text-xs rounded-lg bg-[#ECEAE2] text-[#57534E] border border-[#D6D3C9] transition flex items-center gap-1 font-medium";
+    }
+
+    function switchExperiment(exp) {
+      activeExperiment = exp;
+      try {
+        if (typeof localStorage !== 'undefined') localStorage.setItem('rankers_active_exp', exp);
+        if (typeof window !== 'undefined' && window.location) {
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, '', '#' + exp);
+          }
+        }
+      } catch (e) {}
+      const sec5 = document.getElementById('exp5-section');
+      const sec6 = document.getElementById('exp6-section');
+      const tab5 = document.getElementById('exp-tab-exp5');
+      const tab6 = document.getElementById('exp-tab-exp6');
+      const badge = document.getElementById('header-exp-badge');
+      const sub = document.getElementById('header-exp-subtitle');
+      const resetBtn = document.getElementById('header-reset-btn');
+
+      if (exp === 'exp6') {
+        if (sec5) sec5.classList.add('hidden');
+        if (sec6) sec6.classList.remove('hidden');
+        if (tab6) tab6.className = "px-3 py-1 rounded-md text-xs font-semibold bg-[#18181B] text-white transition";
+        if (tab5) tab5.className = "px-3 py-1 rounded-md text-xs font-medium text-[#57534E] hover:text-[#18181B] transition";
+        if (badge) badge.innerHTML = "Exp 06 &bull; Laser Diffraction";
+        if (sub) sub.innerHTML = "Wavelength of Laser Light &bull; sin &theta; vs Order n";
+        if (resetBtn) resetBtn.innerHTML = `<i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Exp 06`;
+        if (typeof renderExp6Table === 'function') renderExp6Table();
+        if (typeof executeExp6Calculation === 'function') executeExp6Calculation();
+        if (typeof renderExp6Canvas === 'function') renderExp6Canvas();
+      } else {
+        if (sec6) sec6.classList.add('hidden');
+        if (sec5) sec5.classList.remove('hidden');
+        if (tab5) tab5.className = "px-3 py-1 rounded-md text-xs font-semibold bg-[#18181B] text-white transition";
+        if (tab6) tab6.className = "px-3 py-1 rounded-md text-xs font-medium text-[#57534E] hover:text-[#18181B] transition";
+        if (badge) badge.innerHTML = "Exp 05 &bull; Stefan-Boltzmann";
+        if (sub) sub.innerHTML = "Calibration Curve &bull; Stefan's Law Solver";
+        if (resetBtn) resetBtn.innerHTML = `<i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Optimal`;
+        renderCanvas();
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function resetActiveExperiment() {
+      if (activeExperiment === 'exp6') {
+        if (typeof resetExp6Data === 'function') resetExp6Data();
+      } else {
+        resetToOptimalSlope();
+      }
     }
 
     function toggleTheme() {
       if (currentTheme === 'green') {
         currentTheme = 'blue';
         document.getElementById('theme-text').innerText = 'Lotus Blue';
+        const e6t = document.getElementById('exp6-theme-text');
+        if (e6t) e6t.innerText = 'Lotus Blue';
       } else if (currentTheme === 'blue') {
         currentTheme = 'dark';
         document.getElementById('theme-text').innerText = 'Dark CAD';
+        const e6t = document.getElementById('exp6-theme-text');
+        if (e6t) e6t.innerText = 'Dark CAD';
       } else {
         currentTheme = 'green';
         document.getElementById('theme-text').innerText = 'Camlin Green';
+        const e6t = document.getElementById('exp6-theme-text');
+        if (e6t) e6t.innerText = 'Camlin Green';
       }
       renderCanvas();
+      if (typeof renderExp6Canvas === 'function') renderExp6Canvas();
     }
 
     // Canvas Reference & Interaction Handlers (Mouse & Touch Dragging, Pan, and Wheel Zoom)
@@ -371,8 +429,20 @@ window.addEventListener('load', () => {
       populateGraph1Chips();
       renderCanvas();
       executeCalculation();
+      if (typeof initExp6CanvasEvents === 'function') initExp6CanvasEvents();
+      if (typeof renderExp6Table === 'function') renderExp6Table();
+      if (typeof executeExp6Calculation === 'function') executeExp6Calculation();
+
+      // Restore active experiment (URL hash or localStorage)
+      try {
+        let initialExp = 'exp5';
+        if (window.location && window.location.hash === '#exp6') initialExp = 'exp6';
+        else if (typeof localStorage !== 'undefined' && localStorage.getItem('rankers_active_exp') === 'exp6') initialExp = 'exp6';
+        if (initialExp === 'exp6') switchExperiment('exp6');
+      } catch (e) {}
     });
 
     window.addEventListener('resize', () => {
       renderCanvas();
+      if (typeof renderExp6Canvas === 'function') renderExp6Canvas();
     });
