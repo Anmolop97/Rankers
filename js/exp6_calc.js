@@ -74,31 +74,30 @@ function renderExp6Table() {
 
   metrics.sets.forEach((set, sIdx) => {
     set.rows.forEach((row, rIdx) => {
-      html += `<tr class="hover:bg-[#F5F4EF]/80 transition border-b border-[#D6D3C9]">`;
+      html += `<tr class="hover:bg-[#F4F2FC]/60 transition border-b border-[#C4C5D5]">`;
       if (rIdx === 0) {
-        html += `<td rowspan="4" class="py-2 px-2 font-bold text-[#18181B] border-r border-[#D6D3C9] align-middle bg-[#FAF9F5]">${set.sl}</td>`;
-        html += `<td rowspan="4" class="py-2 px-2 border-r border-[#D6D3C9] align-middle bg-[#FAF9F5]">
-          <div class="text-[10px] text-[#57534E] mb-1">D (mm)</div>
+        html += `<td rowspan="4" class="py-2 px-2 font-semibold text-[#1A1B22] border-r border-[#C4C5D5] align-middle bg-[#F4F2FC]/50">${set.sl}</td>`;
+        html += `<td rowspan="4" class="py-2 px-2 border-r border-[#C4C5D5] align-middle bg-[#F4F2FC]/50">
           <input type="number" step="1" min="10" value="${set.D}"
             onchange="onExp6DChange(${sIdx}, this.value)"
-            class="w-16 sm:w-20 px-1.5 py-1 text-center rounded-md bg-white border border-[#D6D3C9] text-[#1D4ED8] font-bold mono text-xs focus:outline-none focus:border-[#1D4ED8]">
+            class="w-16 sm:w-20 px-1.5 py-1 text-center rounded-sm bg-white border border-[#C4C5D5] text-[#00288E] font-semibold mono text-xs focus:outline-none focus:border-[#00288E]">
         </td>`;
       }
       html += `
-        <td class="py-2 px-2 font-semibold text-[#18181B]">${row.n}</td>
+        <td class="py-2 px-2 font-semibold text-[#1A1B22]">${row.n}</td>
         <td class="py-1.5 px-1.5">
           <input type="number" step="0.5" min="0" value="${EXP6_STATE.sets[sIdx].rows[rIdx].d1}"
             oninput="onExp6ReadingChange(${sIdx}, ${rIdx}, 'd1', this.value)"
-            class="w-14 sm:w-16 px-1.5 py-1 text-center rounded-md bg-white border border-[#D6D3C9] text-[#18181B] mono text-xs focus:outline-none focus:border-[#1D4ED8]">
+            class="w-14 sm:w-16 px-1.5 py-1 text-center rounded-sm bg-white border border-[#C4C5D5] text-[#1A1B22] mono text-xs focus:outline-none focus:border-[#00288E]">
         </td>
         <td class="py-1.5 px-1.5">
           <input type="number" step="0.5" min="0" value="${EXP6_STATE.sets[sIdx].rows[rIdx].d2}"
             oninput="onExp6ReadingChange(${sIdx}, ${rIdx}, 'd2', this.value)"
-            class="w-14 sm:w-16 px-1.5 py-1 text-center rounded-md bg-white border border-[#D6D3C9] text-[#18181B] mono text-xs focus:outline-none focus:border-[#1D4ED8]">
+            class="w-14 sm:w-16 px-1.5 py-1 text-center rounded-sm bg-white border border-[#C4C5D5] text-[#1A1B22] mono text-xs focus:outline-none focus:border-[#00288E]">
         </td>
-        <td id="exp6-d-${sIdx}-${rIdx}" class="py-2 px-2 mono text-[#57534E] font-medium">${row.isActive ? Number(row.d.toFixed(2)) : '—'}</td>
-        <td id="exp6-sin-${sIdx}-${rIdx}" class="py-2 px-2 mono text-[#18181B] font-medium">${row.isActive ? row.sinTheta.toFixed(4) : '—'}</td>
-        <td id="exp6-lam-${sIdx}-${rIdx}" class="py-2 px-2 mono text-[#1D4ED8] font-bold">${row.isActive ? Math.round(row.lambdaA) : '—'}</td>
+        <td id="exp6-d-${sIdx}-${rIdx}" class="py-2 px-2 mono text-[#444653] font-medium">${row.isActive ? Number(row.d.toFixed(2)) : '—'}</td>
+        <td id="exp6-sin-${sIdx}-${rIdx}" class="py-2 px-2 mono text-[#1A1B22] font-medium">${row.isActive ? row.sinTheta.toFixed(4) : '—'}</td>
+        <td id="exp6-lam-${sIdx}-${rIdx}" class="py-2 px-2 mono text-[#00288E] font-semibold">${row.isActive ? Math.round(row.lambdaA) : '—'}</td>
       </tr>`;
     });
   });
@@ -126,19 +125,22 @@ function executeExp6Calculation() {
   if (elSlopeVal) elSlopeVal.innerText = `Slope (N·λ) = ${m.overallSlope.toFixed(4)}`;
   if (elErr) elErr.innerText = `${err}%`;
 
+  const elCountBadge = document.getElementById('exp6-count-badge');
+  if (elCountBadge) elCountBadge.innerText = `${m.validCount} readings`;
+
   if (badge) {
     if (m.validCount === 0) {
-      badge.innerText = 'Enter Readings';
-      badge.className = 'text-xs px-2.5 py-1 rounded-md bg-[#ECEAE2] text-[#57534E] font-semibold border border-[#D6D3C9]';
+      badge.innerText = 'Enter Data';
+      badge.className = 'text-xs px-2 py-0.5 rounded-full bg-[#EEEDF7] text-[#444653] font-semibold';
     } else if (m.percentageError < 5) {
-      badge.innerText = 'Optimal (< 5%)';
-      badge.className = 'text-xs px-2.5 py-1 rounded-md bg-[#EFF6FF] text-[#1D4ED8] font-semibold border border-[#BFDBFE]';
+      badge.innerText = 'Optimal';
+      badge.className = 'text-xs px-2 py-0.5 rounded-full bg-[#86F2E4] text-[#003732] font-semibold';
     } else if (m.percentageError < 15) {
-      badge.innerText = 'Lab Standard';
-      badge.className = 'text-xs px-2.5 py-1 rounded-md bg-[#ECEAE2] text-[#18181B] font-semibold border border-[#D6D3C9]';
+      badge.innerText = 'Standard';
+      badge.className = 'text-xs px-2 py-0.5 rounded-full bg-[#EFEFFF] text-[#002584] font-semibold';
     } else {
-      badge.innerText = 'Check Readings';
-      badge.className = 'text-xs px-2.5 py-1 rounded-md bg-[#FEF3C7] text-[#92400E] font-semibold border border-[#FDE68A]';
+      badge.innerText = 'Check Data';
+      badge.className = 'text-xs px-2 py-0.5 rounded-full bg-[#FFDCC3] text-[#4D2600] font-semibold';
     }
   }
 
@@ -153,8 +155,8 @@ function setExp6StripSet(idx) {
     const b = document.getElementById(`exp6-strip-btn-${i}`);
     if (!b) return;
     b.className = i === idx
-      ? 'px-2.5 py-1 rounded-md text-[11px] font-semibold bg-[#1D4ED8] text-white transition'
-      : 'px-2.5 py-1 rounded-md text-[11px] font-medium bg-[#ECEAE2] hover:bg-[#E2DFD5] text-[#18181B] border border-[#D6D3C9] transition';
+      ? 'px-2 py-1 rounded-sm text-[11px] font-semibold bg-[#00288E] text-white transition'
+      : 'px-2 py-1 rounded-sm text-[11px] font-semibold text-[#444653] hover:text-[#1A1B22] transition';
   });
   renderExp6LaserStrip(computeExp6Metrics());
 }
@@ -167,8 +169,8 @@ function renderExp6LaserStrip(m) {
 
   let dotsHtml = `
     <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
-      <div class="w-4 h-4 rounded-full bg-emerald-300 laser-spot-center"></div>
-      <span class="text-[9px] font-mono text-emerald-300 font-bold mt-1.5">n=0</span>
+      <div class="w-4 h-4 rounded-full bg-[#ECFDF5] laser-spot-center"></div>
+      <span class="text-[9px] font-mono text-[#ECFDF5] font-semibold mt-1.5">n=0</span>
     </div>
   `;
 
@@ -178,17 +180,21 @@ function renderExp6LaserStrip(m) {
     const size = Math.max(6, 12 - r.n * 1.5);
     dotsHtml += `
       <div class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center" style="left: ${50 - leftPct}%;">
-        <div class="rounded-full bg-emerald-400 laser-spot" style="width:${size}px;height:${size}px;"></div>
-        <span class="text-[9px] font-mono text-slate-400 mt-1.5">-${r.n}</span>
+        <div class="rounded-full bg-[#22C55E] laser-spot" style="width:${size}px;height:${size}px;"></div>
+        <span class="text-[9px] font-mono text-[#ECFDF5]/80 mt-1.5">-${r.n}</span>
       </div>
       <div class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center" style="left: ${50 + rightPct}%;">
-        <div class="rounded-full bg-emerald-400 laser-spot" style="width:${size}px;height:${size}px;"></div>
-        <span class="text-[9px] font-mono text-slate-400 mt-1.5">+${r.n}</span>
+        <div class="rounded-full bg-[#22C55E] laser-spot" style="width:${size}px;height:${size}px;"></div>
+        <span class="text-[9px] font-mono text-[#ECFDF5]/80 mt-1.5">+${r.n}</span>
       </div>
     `;
   });
 
   strip.innerHTML = dotsHtml;
+  const readout = document.getElementById('exp6-laser-readout');
+  if (readout) {
+    readout.innerText = `Screen Distance D = ${set.D} mm • λ = ${EXP6_STATE.exactLambdaNm} nm Green`;
+  }
 }
 
 function renderExp6FullCalculations(m) {
@@ -236,49 +242,49 @@ function renderExp6FullCalculations(m) {
   const sumVal = allLambdas.reduce((a, b) => a + b, 0);
 
   container.innerHTML = `
-    <div class="divide-y divide-[#D6D3C9] border border-[#D6D3C9] rounded-xl bg-white overflow-hidden">
+    <div class="divide-y divide-[#C4C5D5] border border-[#C4C5D5] rounded-lg bg-white overflow-hidden">
       <!-- 1. Average Wavelength -->
-      <div class="p-4 sm:p-5 space-y-2">
+      <div class="p-4 space-y-2">
         <div class="flex items-center justify-between">
-          <span class="text-sm font-bold text-[#18181B]">1. Average Wavelength (&lambda;)</span>
-          <span class="text-xs font-mono text-[#57534E]">${allLambdas.length} readings</span>
+          <span class="text-sm font-semibold text-[#1A1B22]">1. Average Wavelength (&lambda;)</span>
+          <span class="text-xs font-mono text-[#444653]">${allLambdas.length} readings</span>
         </div>
-        <div class="p-3 rounded-lg bg-[#F5F4EF] border border-[#D6D3C9] font-mono text-xs sm:text-sm text-[#18181B] space-y-1">
-          <div class="text-[11px] text-[#57534E] break-all">= (${sumStr || '0'}) / ${allLambdas.length || 1} = ${sumVal} / ${allLambdas.length || 1}</div>
-          <div class="text-[#1D4ED8] font-bold text-base">Average wavelength = ${avgA} &Aring;</div>
+        <div class="p-3 rounded-md bg-[#F4F2FC] border border-[#C4C5D5] font-mono text-xs sm:text-sm text-[#1A1B22] space-y-1">
+          <div class="text-[11px] text-[#444653] break-all">= (${sumStr || '0'}) / ${allLambdas.length || 1} = ${sumVal} / ${allLambdas.length || 1}</div>
+          <div class="text-[#00288E] font-bold text-base">Average wavelength = ${avgA} &Aring;</div>
         </div>
       </div>
 
       <!-- 2. Percentage Error -->
-      <div class="p-4 sm:p-5 space-y-2">
+      <div class="p-4 space-y-2">
         <div class="flex items-center justify-between">
-          <span class="text-sm font-bold text-[#18181B]">2. Percentage Error</span>
-          <span class="text-xs font-mono text-[#57534E]">Exact &lambda; = ${exactNm} nm (${exactA} &Aring;)</span>
+          <span class="text-sm font-semibold text-[#1A1B22]">2. Percentage Error</span>
+          <span class="text-xs font-mono text-[#444653]">Exact &lambda; = ${exactNm} nm (${exactA} &Aring;)</span>
         </div>
-        <div class="p-3 rounded-lg bg-[#F5F4EF] border border-[#D6D3C9] font-mono text-xs text-[#18181B] space-y-1">
+        <div class="p-3 rounded-md bg-[#F4F2FC] border border-[#C4C5D5] font-mono text-xs text-[#1A1B22] space-y-1">
           <div>Percentage error = [ |Measured &lambda; - Exact &lambda;| / Exact &lambda; ] &times; 100%</div>
           <div>= [ |${avgA} - ${exactA}| / ${exactA} ] &times; 100% = (${diffA} / ${exactA}) &times; 100</div>
-          <div class="text-[#1D4ED8] font-bold text-base pt-0.5">= ${err3}%</div>
+          <div class="text-[#006A61] font-bold text-base pt-0.5">= ${err3}%</div>
         </div>
       </div>
 
       <!-- 3. Result -->
-      <div class="p-4 sm:p-5 bg-[#EFF6FF] space-y-1.5">
-        <div class="text-xs font-bold uppercase tracking-wider text-[#1D4ED8]">Result</div>
-        <div class="font-mono text-xs sm:text-sm text-[#18181B] space-y-1">
-          <div>Wavelength of the given Laser light = <span class="font-bold text-[#1D4ED8]">${avgA} &Aring;</span></div>
-          <div>Percentage Error = <span class="font-bold text-[#1D4ED8]">${err3}%</span></div>
+      <div class="p-4 bg-[#EFEFFF] space-y-1.5">
+        <div class="text-xs font-bold uppercase tracking-wider text-[#00288E]">Result</div>
+        <div class="font-mono text-xs sm:text-sm text-[#1A1B22] space-y-1">
+          <div>Wavelength of the given Laser light = <span class="font-bold text-[#00288E]">${avgA} &Aring;</span></div>
+          <div>Percentage Error = <span class="font-bold text-[#006A61]">${err3}%</span></div>
         </div>
       </div>
     </div>
 
     <!-- Optional Collapsible Step-by-Step Row Breakdown -->
-    <details class="rounded-xl bg-white border border-[#D6D3C9] overflow-hidden">
-      <summary class="px-4 py-3 cursor-pointer text-xs font-semibold text-[#18181B] hover:bg-[#F5F4EF] transition flex items-center justify-between">
+    <details class="rounded-lg bg-white border border-[#C4C5D5] overflow-hidden">
+      <summary class="px-4 py-3 cursor-pointer text-xs font-semibold text-[#1A1B22] hover:bg-[#F4F2FC] transition flex items-center justify-between">
         <span>Show Step-by-Step Row Calculations (Optional Verification)</span>
-        <span class="text-[11px] font-normal text-[#57534E]">Expand</span>
+        <span class="text-[11px] font-normal text-[#444653]">Expand</span>
       </summary>
-      <div class="p-4 border-t border-[#D6D3C9] space-y-4">
+      <div class="p-4 border-t border-[#C4C5D5] space-y-4">
         ${detailsSetsHtml}
       </div>
     </details>

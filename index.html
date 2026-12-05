@@ -4,169 +4,168 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rankers — Engineering Physics Practical Lab</title>
-  <!-- Tailwind CSS CDN -->
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg">
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="stylesheet" href="css/styles.css">
 </head>
-<body class="bg-[#F5F4EF] text-[#18181B] min-h-screen selection:bg-[#1D4ED8] selection:text-white">
+<body class="bg-[#F8F9FC] text-[#1A1B22] min-h-screen selection:bg-[#00288E] selection:text-white">
 
-  <!-- Slim Single-Row Header -->
-  <header class="border-b border-[#D6D3C9] bg-white/95 backdrop-blur sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-2">
+  <!-- Top Navigation Bar (Stitch Design System) -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-[#C4C5D5]">
+    <div class="max-w-[1360px] mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Logo & Experiment Title -->
       <div class="flex items-center gap-3 min-w-0">
-        <div class="w-8 h-8 rounded-lg bg-[#18181B] flex items-center justify-center shrink-0">
-          <i data-lucide="crosshair" class="w-4 h-4 text-white"></i>
-        </div>
-        <div class="min-w-0">
-          <div class="flex items-center gap-2">
-            <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-[#18181B]">Rankers</h1>
-            <span id="header-exp-badge" class="hidden sm:inline-block text-[11px] px-2 py-0.5 rounded-md bg-[#ECEAE2] text-[#57534E] font-medium border border-[#D6D3C9]">Exp 05 &bull; Stefan-Boltzmann</span>
+        <img src="assets/logo.jpg" alt="Rankers Logo" class="w-10 h-10 rounded-full object-cover border border-[#C4C5D5] shadow-sm shrink-0 bg-white">
+        <div class="flex flex-col min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="font-headline text-lg font-bold tracking-tight text-[#1A1B22]">Rankers</span>
+            <span id="header-exp-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#EFEFFF] text-[#002584] text-[11px] font-semibold">Exp 05 &bull; Stefan-Boltzmann</span>
           </div>
-          <p id="header-exp-subtitle" class="hidden md:block text-[11px] text-[#57534E] truncate">Calibration Curve &bull; Stefan's Law Solver</p>
+          <p id="header-exp-subtitle" class="hidden sm:block text-xs text-[#444653] truncate">Calibration Curve &bull; Stefan's Law Solver</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <div class="flex items-center p-0.5 rounded-lg bg-[#ECEAE2] border border-[#D6D3C9]">
-          <button id="exp-tab-exp5" onclick="switchExperiment('exp5')" class="px-2.5 sm:px-3 py-1 rounded-md text-xs font-semibold bg-[#18181B] text-white transition">
+      <!-- Global Controls -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <div role="tablist" aria-label="Experiment switcher" class="inline-flex items-center p-1 rounded bg-[#EEEDF7] border border-[#C4C5D5] gap-1">
+          <button role="tab" id="exp-tab-exp5" onclick="switchExperiment('exp5')" class="px-3 py-1.5 rounded-sm text-xs font-semibold bg-[#00288E] text-white transition">
             Exp 05
           </button>
-          <button id="exp-tab-exp6" onclick="switchExperiment('exp6')" class="px-2.5 sm:px-3 py-1 rounded-md text-xs font-medium text-[#57534E] hover:text-[#18181B] transition">
+          <button role="tab" id="exp-tab-exp6" onclick="switchExperiment('exp6')" class="px-3 py-1.5 rounded-sm text-xs font-medium text-[#444653] hover:text-[#1A1B22] transition">
             Exp 06 (Laser)
           </button>
         </div>
-        <button id="header-reset-btn" onclick="resetActiveExperiment()" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-[#ECEAE2] text-xs font-medium border border-[#D6D3C9] transition flex items-center gap-1 text-[#18181B]">
+
+        <button id="header-reset-btn" onclick="resetActiveExperiment()" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded bg-white border border-[#C4C5D5] text-[#1A1B22] text-xs font-semibold hover:bg-[#F4F2FC] transition">
           <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> <span class="hidden sm:inline">Reset Optimal</span>
         </button>
-        <button onclick="window.print()" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-[#ECEAE2] text-xs font-medium border border-[#D6D3C9] transition flex items-center gap-1 text-[#18181B]">
+
+        <button onclick="window.print()" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded bg-white border border-[#C4C5D5] text-[#1A1B22] text-xs font-semibold hover:bg-[#F4F2FC] transition">
           <i data-lucide="printer" class="w-3.5 h-3.5"></i> <span class="hidden sm:inline">Print</span>
         </button>
-        <a href="https://github.com/Anmolop97" target="_blank" rel="noopener noreferrer" title="GitHub: Anmolop97" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-[#ECEAE2] text-xs font-semibold border border-[#D6D3C9] transition flex items-center gap-1.5 text-[#18181B]">
-          <i data-lucide="github" class="w-3.5 h-3.5"></i> <span class="hidden md:inline">@Anmolop97</span>
+
+        <a href="https://github.com/Anmolop97" target="_blank" rel="noopener noreferrer" title="GitHub: Anmolop97" class="inline-flex items-center gap-1.5 px-3 py-2 rounded bg-[#F4F2FC] border border-[#C4C5D5] text-[#1A1B22] font-mono text-xs font-medium hover:border-[#00288E] transition">
+          <span class="w-2 h-2 rounded-full bg-[#006A61]" aria-hidden="true"></span>
+          <span>@Anmolop97</span>
         </a>
       </div>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-5">
+  <main class="max-w-[1360px] mx-auto px-3 sm:px-6 py-5 sm:py-6 flex flex-col gap-6">
 
     <!-- ==================== EXPERIMENT 05 CONTAINER ==================== -->
-    <div id="exp5-section" class="space-y-5">
+    <div id="exp5-section" class="space-y-6">
 
       <!-- Graph Navigation Tabs (Graph I vs Graph II) -->
-      <div class="flex flex-wrap items-center justify-between gap-2 bg-white border border-[#D6D3C9] rounded-xl p-2">
-        <div class="flex flex-wrap items-center gap-1.5">
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-white border border-[#C4C5D5] rounded-lg p-2.5 ambient-card">
+        <div role="tablist" class="inline-flex items-center p-1 rounded bg-[#EEEDF7] border border-[#C4C5D5] gap-1">
           <button id="tab-btn-graph2" onclick="switchGraph('graph2')"
-                  class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-2 transition bg-[#1D4ED8] text-white shadow-sm">
+                  class="px-3.5 py-1.5 rounded-sm text-xs sm:text-sm font-semibold flex items-center gap-2 transition bg-[#00288E] text-white">
             <i data-lucide="line-chart" class="w-4 h-4"></i>
             <span>Graph II: Log P vs Log T</span>
           </button>
           <button id="tab-btn-graph1" onclick="switchGraph('graph1')"
-                  class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium flex items-center gap-2 transition bg-[#ECEAE2] text-[#18181B] hover:bg-[#E2DFD5] border border-[#D6D3C9]">
+                  class="px-3.5 py-1.5 rounded-sm text-xs sm:text-sm font-medium flex items-center gap-2 transition text-[#444653] hover:text-[#1A1B22]">
             <i data-lucide="spline" class="w-4 h-4"></i>
             <span>Graph I: R<sub>T</sub>/R<sub>300</sub> vs T</span>
           </button>
         </div>
 
         <div class="flex items-center gap-2 pr-1">
-          <span class="text-[11px] text-[#57534E] hidden md:inline">Exp 05 &bull; MAKAUT / TIU</span>
-          <span id="active-graph-badge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE]">
+          <span class="text-xs text-[#444653] hidden md:inline">Exp 05 &bull; MAKAUT / TIU</span>
+          <span id="active-graph-badge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#EFEFFF] text-[#002584]">
             Graph II Active
           </span>
         </div>
       </div>
 
       <!-- Interactive Graph Paper Card -->
-      <div class="w-full bg-white border border-[#D6D3C9] rounded-xl p-3 sm:p-5 space-y-3">
-        <!-- Graph Bar Controls -->
-        <div class="flex flex-wrap items-center justify-between gap-2">
+      <article class="w-full bg-white border border-[#C4C5D5] rounded-lg p-4 sm:p-5 ambient-card space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h2 id="graph-title-text" class="text-sm sm:text-base font-bold text-[#18181B] flex items-center gap-2">
-              <i data-lucide="line-chart" class="w-4 h-4 text-[#1D4ED8]"></i>
+            <h2 id="graph-title-text" class="font-headline text-base sm:text-lg font-semibold text-[#1A1B22] flex items-center gap-2">
+              <i data-lucide="line-chart" class="w-4 h-4 text-[#00288E]"></i>
               <span>Graph II: Log P vs Log T (Drag Points A &amp; B)</span>
             </h2>
-            <p id="graph-scale-subtitle" class="text-[11px] text-[#57534E] mt-0.5">Scale: 1 cm = 0.1 on X-axis (&plusmn;Log T) &bull; 1 cm = 0.2 on Y-axis (&plusmn;Log P)</p>
+            <p id="graph-scale-subtitle" class="font-mono text-xs text-[#444653] mt-0.5">Scale: 1 cm = 0.1 on X-axis (&plusmn;Log T) &bull; 1 cm = 0.2 on Y-axis (&plusmn;Log P)</p>
           </div>
 
           <div class="flex flex-wrap items-center gap-1.5">
-            <!-- Graph II Presets -->
             <div id="graph2-presets" class="flex flex-wrap items-center gap-1.5">
-              <button onclick="showAllQuadrants()" class="px-2.5 py-1 text-xs rounded-lg bg-[#ECEAE2] hover:bg-[#E2DFD5] text-[#18181B] border border-[#D6D3C9] transition flex items-center gap-1 font-medium">
+              <button onclick="showAllQuadrants()" class="px-2.5 py-1.5 text-xs rounded bg-[#F4F2FC] hover:bg-[#EEEDF7] text-[#1A1B22] border border-[#C4C5D5] transition flex items-center gap-1 font-medium">
                 <i data-lucide="globe" class="w-3.5 h-3.5"></i> 4 Quadrants
               </button>
-              <button onclick="fitLabData()" class="px-2.5 py-1 text-xs rounded-lg bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#1D4ED8] border border-[#BFDBFE] transition flex items-center gap-1 font-semibold">
+              <button onclick="fitLabData()" class="px-2.5 py-1.5 text-xs rounded bg-[#EFEFFF] hover:bg-[#DDE1FF] text-[#002584] border border-[#C4C5D5] transition flex items-center gap-1 font-semibold">
                 <i data-lucide="target" class="w-3.5 h-3.5"></i> Focus Data
               </button>
-              <button onclick="deepInspect()" class="px-2.5 py-1 text-xs rounded-lg bg-[#ECEAE2] hover:bg-[#E2DFD5] text-[#18181B] border border-[#D6D3C9] transition flex items-center gap-1 font-medium">
+              <button onclick="deepInspect()" class="px-2.5 py-1.5 text-xs rounded bg-[#F4F2FC] hover:bg-[#EEEDF7] text-[#1A1B22] border border-[#C4C5D5] transition flex items-center gap-1 font-medium">
                 <i data-lucide="microscope" class="w-3.5 h-3.5"></i> Deep Inspect
               </button>
             </div>
 
-            <!-- Graph I Presets -->
             <div id="graph1-presets" class="hidden flex-wrap items-center gap-1.5">
-              <button onclick="fitGraph1Full()" class="px-2.5 py-1 text-xs rounded-lg bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#1D4ED8] border border-[#BFDBFE] transition flex items-center gap-1 font-semibold">
+              <button onclick="fitGraph1Full()" class="px-2.5 py-1.5 text-xs rounded bg-[#EFEFFF] hover:bg-[#DDE1FF] text-[#002584] border border-[#C4C5D5] transition flex items-center gap-1 font-semibold">
                 <i data-lucide="maximize" class="w-3.5 h-3.5"></i> Full Curve (0-15)
               </button>
-              <button onclick="fitGraph1Obs()" class="px-2.5 py-1 text-xs rounded-lg bg-[#ECEAE2] hover:bg-[#E2DFD5] text-[#18181B] border border-[#D6D3C9] transition flex items-center gap-1 font-medium">
+              <button onclick="fitGraph1Obs()" class="px-2.5 py-1.5 text-xs rounded bg-[#F4F2FC] hover:bg-[#EEEDF7] text-[#1A1B22] border border-[#C4C5D5] transition flex items-center gap-1 font-medium">
                 <i data-lucide="target" class="w-3.5 h-3.5"></i> 12 Readings
               </button>
-              <button onclick="fitGraph1Standards()" class="px-2.5 py-1 text-xs rounded-lg bg-[#ECEAE2] hover:bg-[#E2DFD5] text-[#18181B] border border-[#D6D3C9] transition flex items-center gap-1 font-medium">
+              <button onclick="fitGraph1Standards()" class="px-2.5 py-1.5 text-xs rounded bg-[#F4F2FC] hover:bg-[#EEEDF7] text-[#1A1B22] border border-[#C4C5D5] transition flex items-center gap-1 font-medium">
                 <i data-lucide="bookmark" class="w-3.5 h-3.5"></i> Table I
               </button>
             </div>
 
-            <button id="snap-toggle-btn" onclick="toggleSnap()" class="px-2.5 py-1 text-xs rounded-lg bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE] transition flex items-center gap-1 font-semibold">
+            <button id="snap-toggle-btn" onclick="toggleSnap()" class="px-2.5 py-1.5 text-xs rounded bg-[#EFEFFF] text-[#002584] border border-[#C4C5D5] transition flex items-center gap-1 font-semibold">
               <i data-lucide="magnet" class="w-3.5 h-3.5"></i> Snap: <span id="snap-status">ON</span>
             </button>
-            <button onclick="toggleTheme()" class="px-2.5 py-1 text-xs rounded-lg bg-white hover:bg-[#ECEAE2] border border-[#D6D3C9] text-[#18181B] transition font-medium">
-              Paper: <span id="theme-text" class="text-[#1D4ED8] font-semibold">Camlin Green</span>
+            <button onclick="toggleTheme()" class="px-2.5 py-1.5 text-xs rounded bg-[#F1FAF3] hover:bg-[#DCFCE7] border border-[#4D9B63] text-[#14532D] transition font-semibold">
+              Paper: <span id="theme-text">Camlin Green</span>
             </button>
           </div>
         </div>
 
-        <!-- Interactive Canvas Viewport -->
-        <div class="relative w-full h-[380px] sm:h-[540px] lg:h-[620px] rounded-lg overflow-hidden border border-[#C7C3B8] bg-white select-none" id="canvas-container">
+        <div class="relative w-full h-[380px] sm:h-[540px] lg:h-[600px] rounded-md overflow-hidden border border-[#4D9B63] bg-[#F1FAF3] select-none" id="canvas-container">
           <canvas id="graphCanvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
 
-          <div id="drag-hint" class="absolute top-3 left-3 bg-[#18181B]/90 text-white text-[10px] sm:text-[11px] px-2.5 py-1 rounded-md shadow pointer-events-none flex items-center gap-1.5 z-10 max-w-[65%] sm:max-w-none">
+          <div id="drag-hint" class="absolute top-3 left-3 bg-[#1A1B22]/90 text-[#F1F0FA] text-[10px] sm:text-[11px] px-2.5 py-1 rounded shadow pointer-events-none flex items-center gap-1.5 z-10 max-w-[65%] sm:max-w-none">
             <span id="hint-text" class="truncate sm:whitespace-normal">Scroll/Pinch to Zoom &bull; Drag to Pan &bull; Drag Handles A &amp; B</span>
           </div>
 
-          <div class="no-print absolute bottom-3 right-3 flex items-center gap-1 p-1 rounded-lg bg-[#18181B]/90 border border-white/15 shadow-lg z-20">
-            <button onclick="zoomIn()" title="Zoom In" class="w-8 h-8 rounded-md bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition">
+          <div class="no-print absolute bottom-3 right-3 flex items-center gap-1 p-1 rounded bg-[#1A1B22] text-[#F1F0FA] shadow-lg z-20">
+            <button onclick="zoomIn()" title="Zoom In" class="w-7 h-7 rounded-sm hover:bg-white/15 flex items-center justify-center transition">
               <i data-lucide="zoom-in" class="w-4 h-4"></i>
             </button>
-            <button onclick="zoomOut()" title="Zoom Out" class="w-8 h-8 rounded-md bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition">
+            <button onclick="zoomOut()" title="Zoom Out" class="w-7 h-7 rounded-sm hover:bg-white/15 flex items-center justify-center transition">
               <i data-lucide="zoom-out" class="w-4 h-4"></i>
             </button>
-            <button onclick="resetZoom()" title="Reset Zoom" class="px-2 h-8 rounded-md bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1 transition mono">
+            <button onclick="resetZoom()" title="Reset Zoom" class="px-2 h-7 rounded-sm hover:bg-white/15 text-xs font-semibold flex items-center gap-1 transition mono">
               <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
               <span id="zoom-level-text">100%</span>
             </button>
-            <button onclick="toggleFullscreenGraph()" title="Fullscreen Graph" class="w-8 h-8 rounded-md bg-[#1D4ED8] hover:bg-[#1E40AF] text-white flex items-center justify-center transition">
+            <button onclick="toggleFullscreenGraph()" title="Fullscreen Graph" class="w-7 h-7 rounded-sm bg-[#00288E] hover:bg-[#1E40AF] text-white flex items-center justify-center transition">
               <i data-lucide="maximize-2" class="w-4 h-4"></i>
             </button>
           </div>
         </div>
 
         <!-- Graph II Bottom Control Bar -->
-        <div id="graph2-bottom-bar" class="p-3.5 rounded-lg bg-[#F5F4EF] border border-[#D6D3C9] flex flex-wrap items-center justify-between gap-3">
+        <div id="graph2-bottom-bar" class="p-3.5 rounded bg-[#F4F2FC] border border-[#C4C5D5] flex flex-wrap items-center justify-between gap-3">
           <div class="flex-1 min-w-[260px] space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-semibold text-[#18181B] flex items-center gap-1.5">
-                <i data-lucide="sliders" class="w-3.5 h-3.5 text-[#1D4ED8]"></i>
+              <span class="text-xs font-semibold text-[#1A1B22] flex items-center gap-1.5">
+                <i data-lucide="sliders" class="w-3.5 h-3.5 text-[#00288E]"></i>
                 Slope Presets:
               </span>
               <div class="flex flex-wrap items-center gap-1.5 text-xs">
-                <button onclick="applyPreset(3.42)" class="px-2.5 py-1 rounded-md bg-white hover:bg-[#ECEAE2] text-[#18181B] border border-[#D6D3C9] font-semibold text-[11px] transition">
+                <button onclick="applyPreset(3.42)" class="px-2.5 py-1 rounded bg-white hover:bg-[#EEEDF7] text-[#1A1B22] border border-[#C4C5D5] font-semibold text-[11px] transition">
                   3.42 (Lowest Error 2.8%)
                 </button>
-                <button onclick="applyPreset(3.40)" class="px-2.5 py-1 rounded-md bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#1D4ED8] border border-[#BFDBFE] font-semibold text-[11px] transition">
+                <button onclick="applyPreset(3.40)" class="px-2.5 py-1 rounded bg-[#EFEFFF] hover:bg-[#DDE1FF] text-[#002584] border border-[#C4C5D5] font-semibold text-[11px] transition">
                   3.40 (Standard Lab)
                 </button>
-                <button onclick="applyPreset(4.00)" class="px-2.5 py-1 rounded-md bg-white hover:bg-[#ECEAE2] text-[#57534E] border border-[#D6D3C9] font-medium text-[11px] transition">
+                <button onclick="applyPreset(4.00)" class="px-2.5 py-1 rounded bg-white hover:bg-[#EEEDF7] text-[#444653] border border-[#C4C5D5] font-medium text-[11px] transition">
                   4.00 (Ideal)
                 </button>
               </div>
@@ -175,31 +174,31 @@
             <div class="flex items-center gap-3">
               <input type="range" id="slope-slider" min="2.5" max="4.5" step="0.01" value="3.42"
                      oninput="onSliderChange(this.value)"
-                     class="w-full accent-[#1D4ED8] cursor-pointer h-2 bg-[#D6D3C9] rounded-lg">
-              <span id="slider-val-badge" class="text-xs px-2.5 py-1 rounded-md bg-[#18181B] text-white font-bold mono min-w-[72px] text-center">
+                     class="w-full accent-[#00288E] cursor-pointer h-2 bg-[#C4C5D5] rounded-lg">
+              <span id="slider-val-badge" class="text-xs px-2.5 py-1 rounded bg-[#00288E] text-white font-semibold mono min-w-[72px] text-center">
                 n = 3.42
               </span>
             </div>
           </div>
 
-          <a href="#detailed-solution" class="px-4 py-2.5 rounded-lg bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-semibold text-xs transition flex items-center gap-2">
+          <a href="#detailed-solution" class="px-4 py-2.5 rounded bg-[#00288E] hover:bg-[#1E40AF] text-white font-semibold text-xs transition flex items-center gap-2">
             <i data-lucide="file-text" class="w-4 h-4"></i>
             <span>View Lab Sheet &darr;</span>
           </a>
         </div>
 
         <!-- Graph I Bottom Control Bar -->
-        <div id="graph1-bottom-bar" class="hidden p-3.5 rounded-lg bg-[#F5F4EF] border border-[#D6D3C9] space-y-3">
+        <div id="graph1-bottom-bar" class="hidden p-3.5 rounded bg-[#F4F2FC] border border-[#C4C5D5] space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-semibold text-[#18181B] flex items-center gap-1.5">
-              <i data-lucide="crosshair" class="w-3.5 h-3.5 text-[#1D4ED8]"></i>
+            <span class="text-xs font-semibold text-[#1A1B22] flex items-center gap-1.5">
+              <i data-lucide="crosshair" class="w-3.5 h-3.5 text-[#00288E]"></i>
               Project 12 Lab Readings (R<sub>T</sub>/0.6 &rarr; T):
             </span>
             <div class="flex items-center gap-1.5 text-xs">
-              <button onclick="selectGraph1Obs('all')" id="btn-obs-all" class="px-2.5 py-1 rounded-md bg-[#1D4ED8] text-white font-semibold text-[11px] transition">
+              <button onclick="selectGraph1Obs('all')" id="btn-obs-all" class="px-2.5 py-1 rounded-sm bg-[#00288E] text-white font-semibold text-[11px] transition">
                 All 12 Projections
               </button>
-              <button onclick="selectGraph1Obs('standards')" id="btn-obs-standards" class="px-2.5 py-1 rounded-md bg-[#ECEAE2] hover:bg-[#E2DFD5] text-[#18181B] border border-[#D6D3C9] font-medium text-[11px] transition">
+              <button onclick="selectGraph1Obs('standards')" id="btn-obs-standards" class="px-2.5 py-1 rounded-sm bg-white hover:bg-[#EEEDF7] text-[#1A1B22] border border-[#C4C5D5] font-medium text-[11px] transition">
                 Table I Only
               </button>
             </div>
@@ -207,142 +206,134 @@
 
           <div class="flex flex-wrap gap-1.5" id="graph1-chips-container"></div>
 
-          <div id="graph1-inspect-card" class="p-3 rounded-lg bg-white border border-[#D6D3C9] flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div id="graph1-inspect-card" class="p-3 rounded bg-white border border-[#C4C5D5] flex flex-wrap items-center justify-between gap-3 text-xs">
             <div class="flex items-center gap-2.5">
-              <div class="w-8 h-8 rounded-md bg-[#EFF6FF] border border-[#BFDBFE] flex items-center justify-center text-[#1D4ED8] font-bold">
+              <div class="w-8 h-8 rounded bg-[#EFEFFF] text-[#002584] flex items-center justify-center font-bold">
                 <span id="inspect-obs-num">P1</span>
               </div>
               <div>
-                <div class="font-bold text-[#18181B]">Observation #<span id="inspect-obs-title">1</span></div>
-                <div class="text-[11px] text-[#57534E]">Ratio: <span id="inspect-obs-ratio" class="text-[#18181B] mono font-semibold">2.486</span> &rarr; Temp: <span id="inspect-obs-temp" class="text-[#1D4ED8] mono font-bold">600</span> K</div>
+                <div class="font-bold text-[#1A1B22]">Observation #<span id="inspect-obs-title">1</span></div>
+                <div class="text-[11px] text-[#444653]">Ratio: <span id="inspect-obs-ratio" class="text-[#1A1B22] mono font-semibold">2.486</span> &rarr; Temp: <span id="inspect-obs-temp" class="text-[#00288E] mono font-bold">600</span> K</div>
               </div>
             </div>
-            <div class="flex flex-wrap items-center gap-3 text-[11px] mono text-[#57534E]">
-              <div>V<sub>f</sub> = <span id="inspect-obs-vf" class="text-[#18181B] font-semibold">0.20</span> V</div>
-              <div>I<sub>f</sub> = <span id="inspect-obs-if" class="text-[#18181B] font-semibold">0.134</span> A</div>
-              <div>R<sub>T</sub> = <span id="inspect-obs-rt" class="text-[#18181B] font-semibold">1.492</span> &Omega;</div>
-              <div>P = <span id="inspect-obs-p" class="text-[#18181B] font-semibold">0.0268</span> W</div>
+            <div class="flex flex-wrap items-center gap-3 text-[11px] mono text-[#444653]">
+              <div>V<sub>f</sub> = <span id="inspect-obs-vf" class="text-[#1A1B22] font-semibold">0.20</span> V</div>
+              <div>I<sub>f</sub> = <span id="inspect-obs-if" class="text-[#1A1B22] font-semibold">0.134</span> A</div>
+              <div>R<sub>T</sub> = <span id="inspect-obs-rt" class="text-[#1A1B22] font-semibold">1.492</span> &Omega;</div>
+              <div>P = <span id="inspect-obs-p" class="text-[#1A1B22] font-semibold">0.0268</span> W</div>
             </div>
           </div>
         </div>
-      </div>
+      </article>
 
-      <!-- Compact 3-Column Instrument Stat Bar (Exp 05) -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#D6D3C9] bg-white border border-[#D6D3C9] rounded-xl overflow-hidden">
-        <div class="p-4 sm:p-5 flex items-center justify-between sm:block">
-          <div class="text-[11px] uppercase tracking-wider text-[#57534E] font-semibold">Slope of Graph II (n)</div>
-          <div id="res-slope" class="text-2xl sm:text-3xl font-extrabold text-[#18181B] mono mt-0.5">3.42</div>
-          <div class="hidden sm:block text-[11px] text-[#57534E] mono mt-0.5">&Delta;log₁₀(P) / &Delta;log₁₀(T)</div>
-        </div>
-        <div class="p-4 sm:p-5 flex items-center justify-between sm:block">
-          <div class="text-[11px] uppercase tracking-wider text-[#57534E] font-semibold">Stefan Constant (&sigma;)</div>
-          <div id="res-sigma" class="text-2xl sm:text-3xl font-extrabold text-[#1D4ED8] mono mt-0.5">5.51&times;10⁻⁸</div>
-          <div class="hidden sm:block text-[11px] text-[#57534E] mono mt-0.5">W&middot;m⁻²&middot;K⁻⁴</div>
-        </div>
-        <div class="p-4 sm:p-5 flex items-center justify-between sm:block">
-          <div class="text-[11px] uppercase tracking-wider text-[#57534E] font-semibold">Percentage Error</div>
-          <div class="flex items-baseline gap-2.5 mt-0.5">
-            <span id="res-error" class="text-2xl sm:text-3xl font-extrabold text-[#18181B] mono">2.8%</span>
-            <span id="quality-badge" class="text-xs px-2 py-0.5 rounded-md bg-[#EFF6FF] text-[#1D4ED8] font-semibold border border-[#BFDBFE]">Optimal</span>
+      <!-- KPI Cards (Stitch Style) -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <article class="bg-white border border-[#C4C5D5] rounded-lg p-4 ambient-card flex flex-col gap-1">
+          <span class="text-[11px] uppercase tracking-wider text-[#444653] font-semibold">Slope of Graph II (n)</span>
+          <div id="res-slope" class="font-display text-3xl font-bold text-[#00288E] mono">3.42</div>
+          <div class="text-xs text-[#444653] mono">&Delta;log₁₀(P) / &Delta;log₁₀(T)</div>
+        </article>
+        <article class="bg-white border border-[#C4C5D5] rounded-lg p-4 ambient-card flex flex-col gap-1">
+          <span class="text-[11px] uppercase tracking-wider text-[#444653] font-semibold">Stefan Constant (&sigma;)</span>
+          <div id="res-sigma" class="font-display text-3xl font-bold text-[#1A1B22] mono">5.51&times;10⁻⁸</div>
+          <div class="text-xs text-[#444653] mono">W&middot;m⁻²&middot;K⁻⁴</div>
+        </article>
+        <article class="bg-white border border-[#C4C5D5] rounded-lg p-4 ambient-card flex flex-col gap-1">
+          <span class="text-[11px] uppercase tracking-wider text-[#444653] font-semibold">Percentage Error</span>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="res-error" class="font-display text-3xl font-bold text-[#006A61] mono">2.8%</span>
+            <span id="quality-badge" class="text-xs px-2 py-0.5 rounded-full bg-[#86F2E4] text-[#003732] font-semibold">Optimal</span>
           </div>
-          <div class="hidden sm:block text-[11px] text-[#57534E] mono mt-0.5">Standard: 5.67&times;10⁻⁸</div>
-        </div>
+          <div class="text-xs text-[#444653] mono">Standard: 5.67&times;10⁻⁸</div>
+        </article>
       </div>
 
       <!-- Exp 05 Lab Notebook Sheet -->
-      <div id="detailed-solution" class="bg-white border border-[#D6D3C9] rounded-xl p-5 sm:p-7 space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#D6D3C9] pb-4">
+      <article id="detailed-solution" class="bg-white border border-[#C4C5D5] rounded-lg p-5 sm:p-6 ambient-card space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#C4C5D5] pb-4">
           <div>
-            <h3 class="text-lg font-extrabold text-[#18181B]">Experiment No. 5 — Lab Notebook Calculations</h3>
-            <p class="text-xs text-[#57534E]">Techno India University / MAKAUT Engineering Physics Lab</p>
+            <h3 class="font-headline text-lg font-semibold text-[#1A1B22]">Experiment No. 5 — Lab Notebook Calculations</h3>
+            <p class="text-xs text-[#444653]">Techno India University / MAKAUT Engineering Physics Lab</p>
           </div>
-          <button onclick="copyToClipboard()" class="px-4 py-2 rounded-lg bg-[#18181B] hover:bg-[#27272A] text-white text-xs font-semibold transition flex items-center gap-2">
+          <button onclick="copyToClipboard()" class="px-4 py-2 rounded bg-[#00288E] hover:bg-[#1E40AF] text-white text-xs font-semibold transition flex items-center gap-2">
             <i data-lucide="copy" class="w-3.5 h-3.5"></i>
             <span id="copy-btn-text">Copy Lab Notebook Calculations</span>
           </button>
         </div>
 
-        <div class="divide-y divide-[#D6D3C9] border border-[#D6D3C9] rounded-xl overflow-hidden">
-          <!-- 0. Graph I Calibration -->
-          <div class="p-4 sm:p-5 space-y-2">
+        <div class="divide-y divide-[#C4C5D5] border border-[#C4C5D5] rounded-lg overflow-hidden">
+          <div class="p-4 space-y-2">
             <div class="flex items-center justify-between">
-              <span class="text-sm font-bold text-[#18181B]">0. Graph I Calibration (R<sub>T</sub>/R<sub>300</sub> vs T)</span>
-              <span class="text-xs font-mono text-[#57534E]">R<sub>300</sub> = 0.60 &Omega;</span>
+              <span class="text-sm font-semibold text-[#1A1B22]">0. Graph I Calibration (R<sub>T</sub>/R<sub>300</sub> vs T)</span>
+              <span class="text-xs font-mono text-[#444653]">R<sub>300</sub> = 0.60 &Omega;</span>
             </div>
-            <div class="text-xs text-[#57534E]">
-              Standards: (1.0, 300 K) &bull; (4.0, 920 K) &bull; (6.0, 1300 K) &bull; (8.0, 1645 K) &bull; (10.0, 1990 K)
-            </div>
-            <div class="p-3 rounded-lg bg-[#F5F4EF] border border-[#D6D3C9] text-xs font-mono text-[#18181B]">
+            <div class="text-xs text-[#444653]">Standards: (1.0, 300 K) &bull; (4.0, 920 K) &bull; (6.0, 1300 K) &bull; (8.0, 1645 K) &bull; (10.0, 1990 K)</div>
+            <div class="p-3 rounded bg-[#F4F2FC] border border-[#C4C5D5] text-xs font-mono text-[#1A1B22]">
               T<sub>min</sub> = 600 K (0.20 V) &rarr; T<sub>max</sub> = 2570 K (5.50 V) &bull; 12 Readings projected
             </div>
           </div>
 
-          <!-- 1. Cathode Surface Area -->
-          <div class="p-4 sm:p-5 space-y-2">
+          <div class="p-4 space-y-2">
             <div class="flex items-center justify-between">
-              <span class="text-sm font-bold text-[#18181B]">1. Cathode Surface Area (S) &amp; Emissivity (&epsilon;)</span>
-              <span class="text-xs font-mono text-[#57534E]">S = 2&pi;rl</span>
+              <span class="text-sm font-semibold text-[#1A1B22]">1. Cathode Surface Area (S) &amp; Emissivity (&epsilon;)</span>
+              <span class="text-xs font-mono text-[#444653]">S = 2&pi;rl</span>
             </div>
-            <div class="p-3 rounded-lg bg-[#F5F4EF] border border-[#D6D3C9] font-mono text-xs text-[#18181B] space-y-1">
+            <div class="p-3 rounded bg-[#F4F2FC] border border-[#C4C5D5] font-mono text-xs text-[#1A1B22] space-y-1">
               <div>r = 0.31 &times; 10⁻² m, l = 3.12 &times; 10⁻² m, &epsilon; = 0.24</div>
               <div>S = 2 &times; 3.1416 &times; (0.31 &times; 10⁻²) &times; (3.12 &times; 10⁻²) = <span class="font-bold">6.08 &times; 10⁻⁴ m²</span></div>
-              <div>&epsilon; &middot; S = 0.24 &times; (6.08 &times; 10⁻⁴) = <span class="font-bold text-[#1D4ED8]">1.46 &times; 10⁻⁴ m²</span></div>
+              <div>&epsilon; &middot; S = 0.24 &times; (6.08 &times; 10⁻⁴) = <span class="font-bold text-[#00288E]">1.46 &times; 10⁻⁴ m²</span></div>
             </div>
           </div>
 
-          <!-- 2. Slope -->
-          <div class="p-4 sm:p-5 space-y-2">
+          <div class="p-4 space-y-2">
             <div class="flex items-center justify-between">
-              <span class="text-sm font-bold text-[#18181B]">2. Slope of Graph II (n)</span>
-              <span class="text-xs font-mono text-[#57534E]">n = &Delta;y / &Delta;x</span>
+              <span class="text-sm font-semibold text-[#1A1B22]">2. Slope of Graph II (n)</span>
+              <span class="text-xs font-mono text-[#444653]">n = &Delta;y / &Delta;x</span>
             </div>
-            <div class="p-3 rounded-lg bg-[#F5F4EF] border border-[#D6D3C9] font-mono text-xs text-[#18181B] space-y-1">
+            <div class="p-3 rounded bg-[#F4F2FC] border border-[#C4C5D5] font-mono text-xs text-[#1A1B22] space-y-1">
               <div id="step1-points">Point A: (x₁, y₁) = (2.80, -1.51) &bull; Point B: (x₂, y₂) = (3.40, 0.54)</div>
               <div id="step1-sub">n = [0.54 - (-1.51)] / [3.40 - 2.80]</div>
               <div id="step1-calc">n = 2.05 / 0.60</div>
-              <div class="font-bold text-[#1D4ED8] text-sm">n = <span id="step1-ans">3.42</span></div>
+              <div class="font-bold text-[#00288E] text-sm">n = <span id="step1-ans">3.42</span></div>
             </div>
           </div>
 
-          <!-- 3. Stefan Constant -->
-          <div class="p-4 sm:p-5 space-y-2">
+          <div class="p-4 space-y-2">
             <div class="flex items-center justify-between">
-              <span class="text-sm font-bold text-[#18181B]">3. Determination of Stefan-Boltzmann Constant (&sigma;)</span>
-              <span class="text-xs font-mono text-[#57534E]">P = &epsilon;S&sigma;Tⁿ</span>
+              <span class="text-sm font-semibold text-[#1A1B22]">3. Determination of Stefan-Boltzmann Constant (&sigma;)</span>
+              <span class="text-xs font-mono text-[#444653]">P = &epsilon;S&sigma;Tⁿ</span>
             </div>
-            <div class="p-3 rounded-lg bg-[#F5F4EF] border border-[#D6D3C9] font-mono text-xs text-[#18181B] space-y-1">
+            <div class="p-3 rounded bg-[#F4F2FC] border border-[#C4C5D5] font-mono text-xs text-[#1A1B22] space-y-1">
               <div>Reference point: (log₁₀ T = 3.30, log₁₀ P = 0.18)</div>
               <div id="step3-sub">log₁₀(&epsilon;S&sigma;) = 0.18 - (3.4167 &times; 3.30)</div>
               <div id="step3-calc">log₁₀(&epsilon;S&sigma;) = 0.18 - 11.275 = -11.095</div>
               <div id="step3-ans" class="font-semibold">&epsilon; S &sigma; = 10⁻¹¹&middot;⁰⁹⁵ = 8.03 &times; 10⁻¹² W</div>
               <div id="step4-sub">&sigma; = (8.03 &times; 10⁻¹²) / (1.46 &times; 10⁻⁴)</div>
-              <div class="font-bold text-[#1D4ED8] text-sm">&sigma; = <span id="step4-ans">5.51 &times; 10⁻⁸</span> W&middot;m⁻²&middot;K⁻⁴</div>
+              <div class="font-bold text-[#00288E] text-sm">&sigma; = <span id="step4-ans">5.51 &times; 10⁻⁸</span> W&middot;m⁻²&middot;K⁻⁴</div>
             </div>
           </div>
 
-          <!-- 4. Percentage Error -->
-          <div class="p-4 sm:p-5 space-y-2">
+          <div class="p-4 space-y-2">
             <div class="flex items-center justify-between">
-              <span class="text-sm font-bold text-[#18181B]">4. Percentage Error</span>
-              <span class="text-xs font-mono text-[#57534E]">&sigma; standard = 5.67 &times; 10⁻⁸</span>
+              <span class="text-sm font-semibold text-[#1A1B22]">4. Percentage Error</span>
+              <span class="text-xs font-mono text-[#444653]">&sigma; standard = 5.67 &times; 10⁻⁸</span>
             </div>
-            <div class="p-3 rounded-lg bg-[#F5F4EF] border border-[#D6D3C9] font-mono text-xs text-[#18181B] space-y-1">
+            <div class="p-3 rounded bg-[#F4F2FC] border border-[#C4C5D5] font-mono text-xs text-[#1A1B22] space-y-1">
               <div id="step5-sub">= [ |5.51 &times; 10⁻⁸ - 5.67 &times; 10⁻⁸| / (5.67 &times; 10⁻⁸) ] &times; 100%</div>
               <div id="step5-calc">= [ 0.16 / 5.67 ] &times; 100%</div>
-              <div class="font-bold text-[#1D4ED8] text-sm">= <span id="step5-ans">2.8%</span></div>
+              <div class="font-bold text-[#006A61] text-sm">= <span id="step5-ans">2.8%</span></div>
             </div>
           </div>
         </div>
 
-        <!-- Collapsible Lab Table Reference -->
-        <details class="rounded-xl bg-[#F5F4EF] border border-[#D6D3C9] overflow-hidden">
-          <summary class="px-4 py-3 cursor-pointer flex items-center justify-between text-xs font-semibold text-[#18181B] hover:bg-[#ECEAE2] transition">
+        <details class="rounded-lg bg-[#F4F2FC] border border-[#C4C5D5] overflow-hidden">
+          <summary class="px-4 py-3 cursor-pointer flex items-center justify-between text-xs font-semibold text-[#1A1B22] hover:bg-[#EEEDF7] transition">
             <span>View Your 12 Handwritten Notebook Observations (Tables II &amp; III)</span>
-            <span class="text-[11px] font-normal text-[#57534E]">Expand</span>
+            <span class="text-[11px] font-normal text-[#444653]">Expand</span>
           </summary>
-          <div class="p-4 border-t border-[#D6D3C9] bg-white overflow-x-auto">
+          <div class="p-4 border-t border-[#C4C5D5] bg-white overflow-x-auto">
             <table class="w-full text-center text-xs">
-              <thead class="text-[11px] uppercase bg-[#ECEAE2] text-[#57534E] border-b border-[#D6D3C9]">
+              <thead class="text-[11px] uppercase bg-[#F4F2FC] text-[#444653] border-b border-[#C4C5D5]">
                 <tr>
                   <th class="py-2 px-2">No.</th>
                   <th class="py-2 px-2">V<sub>f</sub> (V)</th>
@@ -351,174 +342,192 @@
                   <th class="py-2 px-2">R<sub>T</sub>/0.6</th>
                   <th class="py-2 px-2">T (K)</th>
                   <th class="py-2 px-2">P (W)</th>
-                  <th class="py-2 px-2 bg-[#EFF6FF] text-[#1D4ED8]">Log₁₀(T)</th>
-                  <th class="py-2 px-2 bg-[#EFF6FF] text-[#1D4ED8]">Log₁₀(P)</th>
+                  <th class="py-2 px-2 bg-[#EFEFFF] text-[#002584]">Log₁₀(T)</th>
+                  <th class="py-2 px-2 bg-[#EFEFFF] text-[#002584]">Log₁₀(P)</th>
                 </tr>
               </thead>
-              <tbody id="notebook-table-body" class="divide-y divide-[#D6D3C9] mono text-[#18181B]"></tbody>
+              <tbody id="notebook-table-body" class="divide-y divide-[#C4C5D5] mono text-[#1A1B22]"></tbody>
             </table>
           </div>
         </details>
-      </div>
+      </article>
     </div><!-- END EXP 05 CONTAINER -->
 
-    <!-- ==================== EXPERIMENT 06 CONTAINER ==================== -->
-    <div id="exp6-section" class="hidden space-y-5">
+    <!-- ==================== EXPERIMENT 06 CONTAINER (STITCH HERO + WORKBENCH) ==================== -->
+    <div id="exp6-section" class="hidden space-y-6">
 
-      <!-- Interactive Graph Paper Card -->
-      <div class="w-full bg-white border border-[#D6D3C9] rounded-xl p-3 sm:p-5 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-sm sm:text-base font-bold text-[#18181B] flex items-center gap-2">
-              <i data-lucide="sparkles" class="w-4 h-4 text-[#1D4ED8]"></i>
-              <span>Experiment 06: Laser Diffraction (sin &theta; vs Order n)</span>
-            </h2>
-            <p class="text-[11px] text-[#57534E] mt-0.5">&lambda; = sin &theta; / (n &middot; N) &bull; Standard Green Laser = 532 nm (5320 &Aring;)</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-1.5">
-            <button id="exp6-set-btn-all" onclick="selectExp6Set('all')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#1D4ED8] text-white border border-[#1D4ED8] shadow-sm transition">All 3 Sets</button>
-            <button id="exp6-set-btn-1" onclick="selectExp6Set(1)" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#ECEAE2] hover:bg-[#E2DFD5] text-[#18181B] border border-[#D6D3C9] transition">Set 1</button>
-            <button id="exp6-set-btn-2" onclick="selectExp6Set(2)" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#ECEAE2] hover:bg-[#E2DFD5] text-[#18181B] border border-[#D6D3C9] transition">Set 2</button>
-            <button id="exp6-set-btn-3" onclick="selectExp6Set(3)" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#ECEAE2] hover:bg-[#E2DFD5] text-[#18181B] border border-[#D6D3C9] transition">Set 3</button>
-            <button onclick="exp6AutoFit()" class="px-2.5 py-1.5 text-xs rounded-lg bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#1D4ED8] border border-[#BFDBFE] font-semibold transition">Auto-Fit</button>
-            <button onclick="toggleTheme()" class="px-2.5 py-1.5 text-xs rounded-lg bg-white hover:bg-[#ECEAE2] border border-[#D6D3C9] text-[#18181B] font-medium transition">
-              Paper: <span id="exp6-theme-text" class="text-[#1D4ED8] font-semibold">Camlin Green</span>
-            </button>
-          </div>
-        </div>
+      <!-- TOP HERO SPLIT: 8-Col Graph Sheet + 4-Col KPI & Live Laser Chamber -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
 
-        <div id="exp6-canvas-container" class="relative w-full h-[380px] sm:h-[520px] lg:h-[580px] rounded-lg overflow-hidden border border-[#C7C3B8] bg-white select-none">
-          <canvas id="exp6Canvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
-          <div class="no-print absolute bottom-3 right-3 flex items-center gap-1 p-1 rounded-lg bg-[#18181B]/90 border border-white/15 shadow-lg z-20">
-            <button onclick="exp6ZoomIn()" class="w-8 h-8 rounded-md bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition"><i data-lucide="zoom-in" class="w-4 h-4"></i></button>
-            <button onclick="exp6ZoomOut()" class="w-8 h-8 rounded-md bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition"><i data-lucide="zoom-out" class="w-4 h-4"></i></button>
-            <button onclick="exp6ResetZoom()" class="px-2 h-8 rounded-md bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1 transition mono"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i><span id="exp6-zoom-level-text">100%</span></button>
-            <button onclick="toggleExp6Fullscreen()" class="w-8 h-8 rounded-md bg-[#1D4ED8] hover:bg-[#1E40AF] text-white flex items-center justify-center transition"><i data-lucide="maximize-2" class="w-4 h-4"></i></button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Compact 3-Column Instrument Stat Bar (Exp 06) -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#D6D3C9] bg-white border border-[#D6D3C9] rounded-xl overflow-hidden">
-        <div class="p-4 sm:p-5 flex items-center justify-between sm:block">
-          <div class="text-[11px] uppercase tracking-wider text-[#57534E] font-semibold">Average Wavelength (&lambda;)</div>
-          <div id="exp6-res-lambda" class="text-2xl sm:text-3xl font-extrabold text-[#1D4ED8] mono mt-0.5">5443 &Aring;</div>
-          <div id="exp6-res-lambda-nm" class="hidden sm:block text-[11px] text-[#57534E] mono mt-0.5">544.30 nm</div>
-        </div>
-        <div class="p-4 sm:p-5 flex items-center justify-between sm:block">
-          <div class="text-[11px] uppercase tracking-wider text-[#57534E] font-semibold">From Graph Slope</div>
-          <div id="exp6-res-slope-lambda" class="text-2xl sm:text-3xl font-extrabold text-[#18181B] mono mt-0.5">5410 &Aring;</div>
-          <div id="exp6-res-slope-val" class="hidden sm:block text-[11px] text-[#57534E] mono mt-0.5">Slope (N&middot;&lambda;) = 0.0541</div>
-        </div>
-        <div class="p-4 sm:p-5 flex items-center justify-between sm:block">
-          <div class="text-[11px] uppercase tracking-wider text-[#57534E] font-semibold">Percentage Error (vs 532 nm)</div>
-          <div class="flex items-baseline gap-2.5 mt-0.5">
-            <span id="exp6-res-error" class="text-2xl sm:text-3xl font-extrabold text-[#18181B] mono">2.31%</span>
-            <span id="exp6-quality-badge" class="text-xs px-2 py-0.5 rounded-md bg-[#EFF6FF] text-[#1D4ED8] font-semibold border border-[#BFDBFE]">Optimal</span>
-          </div>
-          <div class="hidden sm:block text-[11px] text-[#57534E] mono mt-0.5">Exact: 5320 &Aring;</div>
-        </div>
-      </div>
-
-      <!-- Desktop 2-Column Split (Table + Laser Strip | Lab Notebook Calculations) -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-
-        <!-- Left 7 Cols: Live Laser Screen Strip + Editable Table I -->
-        <div class="lg:col-span-7 space-y-5">
-          <!-- Live Laser Diffraction Screen Pattern Visualizer -->
-          <div class="bg-white border border-[#D6D3C9] rounded-xl p-4 space-y-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h3 class="text-xs sm:text-sm font-bold text-[#18181B] flex items-center gap-1.5">
-                  <i data-lucide="scan-line" class="w-4 h-4 text-[#1D4ED8]"></i>
-                  Live Laser Diffraction Pattern (Screen View)
-                </h3>
-                <p class="text-[11px] text-[#57534E]">Symmetrical green spots (-n to +n) from live d₁, d₂</p>
-              </div>
-              <div class="flex items-center gap-1">
-                <button id="exp6-strip-btn-0" onclick="setExp6StripSet(0)" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-[#1D4ED8] text-white transition">Set 1</button>
-                <button id="exp6-strip-btn-1" onclick="setExp6StripSet(1)" class="px-2.5 py-1 rounded-md text-[11px] font-medium bg-[#ECEAE2] hover:bg-[#E2DFD5] text-[#18181B] border border-[#D6D3C9] transition">Set 2</button>
-                <button id="exp6-strip-btn-2" onclick="setExp6StripSet(2)" class="px-2.5 py-1 rounded-md text-[11px] font-medium bg-[#ECEAE2] hover:bg-[#E2DFD5] text-[#18181B] border border-[#D6D3C9] transition">Set 3</button>
-              </div>
+        <!-- Left 8 Cols: Interactive Practical Graph Card -->
+        <article class="lg:col-span-8 bg-white border border-[#C4C5D5] rounded-lg p-4 sm:p-5 ambient-card flex flex-col gap-4">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="flex flex-col gap-0.5">
+              <h2 class="font-headline text-base sm:text-lg font-semibold text-[#1A1B22] flex items-center gap-2">
+                <i data-lucide="sparkles" class="w-4 h-4 text-[#00288E]"></i>
+                <span>Experiment 06: Laser Diffraction (sin &theta; vs Order n)</span>
+              </h2>
+              <p class="font-mono text-xs text-[#444653]">&lambda; = sin &theta; / (n &middot; N) &bull; Standard Green Laser = 532 nm (5320 &Aring;)</p>
             </div>
-            <div id="exp6-laser-strip" class="relative w-full h-14 rounded-lg bg-[#111317] border border-[#272A34] overflow-hidden"></div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <div role="tablist" aria-label="Graph dataset filter" class="inline-flex items-center p-1 rounded bg-[#EEEDF7] border border-[#C4C5D5] gap-1">
+                <button id="exp6-set-btn-all" onclick="selectExp6Set('all')" class="px-2.5 py-1 rounded-sm text-xs font-semibold bg-[#00288E] text-white transition">All 3 Sets</button>
+                <button id="exp6-set-btn-1" onclick="selectExp6Set(1)" class="px-2.5 py-1 rounded-sm text-xs font-semibold text-[#444653] hover:text-[#1A1B22] transition">Set 1</button>
+                <button id="exp6-set-btn-2" onclick="selectExp6Set(2)" class="px-2.5 py-1 rounded-sm text-xs font-semibold text-[#444653] hover:text-[#1A1B22] transition">Set 2</button>
+                <button id="exp6-set-btn-3" onclick="selectExp6Set(3)" class="px-2.5 py-1 rounded-sm text-xs font-semibold text-[#444653] hover:text-[#1A1B22] transition">Set 3</button>
+              </div>
+              <button onclick="exp6AutoFit()" class="px-2.5 py-1.5 text-xs rounded bg-[#EFEFFF] hover:bg-[#DDE1FF] text-[#002584] border border-[#C4C5D5] font-semibold transition">Auto-Fit</button>
+              <button onclick="toggleTheme()" class="px-2.5 py-1.5 text-xs rounded bg-[#F1FAF3] hover:bg-[#DCFCE7] border border-[#4D9B63] text-[#14532D] font-semibold transition">
+                Paper: <span id="exp6-theme-text">Camlin Green</span>
+              </button>
+            </div>
           </div>
 
-          <!-- Editable Table I -->
-          <div class="bg-white border border-[#D6D3C9] rounded-xl p-4 sm:p-5 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h3 class="text-sm sm:text-base font-bold text-[#18181B]">TABLE I: Observations (Editable)</h3>
-                <p class="text-[11px] text-[#57534E]">Measure d₁ &amp; d₂ from central spot n = 0 (mm)</p>
+          <div id="exp6-canvas-container" class="relative flex-1 w-full min-h-[360px] sm:min-h-[460px] rounded-md overflow-hidden border border-[#4D9B63] bg-[#F1FAF3] select-none">
+            <canvas id="exp6Canvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+            <div class="no-print absolute bottom-3 right-3 flex items-center gap-1 p-1 rounded bg-[#1A1B22] text-[#F1F0FA] shadow-lg z-20">
+              <button onclick="exp6ZoomIn()" title="Zoom In" class="w-7 h-7 rounded-sm hover:bg-white/15 flex items-center justify-center transition"><i data-lucide="zoom-in" class="w-4 h-4"></i></button>
+              <button onclick="exp6ZoomOut()" title="Zoom Out" class="w-7 h-7 rounded-sm hover:bg-white/15 flex items-center justify-center transition"><i data-lucide="zoom-out" class="w-4 h-4"></i></button>
+              <button onclick="exp6ResetZoom()" title="Reset Zoom" class="px-2 h-7 rounded-sm hover:bg-white/15 text-xs font-semibold flex items-center gap-1 transition mono"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i><span id="exp6-zoom-level-text">100%</span></button>
+              <button onclick="toggleExp6Fullscreen()" title="Fullscreen Graph" class="w-7 h-7 rounded-sm bg-[#00288E] hover:bg-[#1E40AF] text-white flex items-center justify-center transition"><i data-lucide="maximize-2" class="w-4 h-4"></i></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Right 4 Cols: 3 KPI Telemetry Cards + Dark Optical Laser Chamber -->
+        <div class="lg:col-span-4 flex flex-col gap-4">
+
+          <!-- Primary KPI: Average Wavelength -->
+          <article class="bg-white border border-[#C4C5D5] rounded-lg p-4 ambient-card flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] uppercase tracking-wider text-[#444653] font-semibold">Average Wavelength (&lambda;)</span>
+              <span id="exp6-count-badge" class="px-2 py-0.5 rounded-full bg-[#EFEFFF] text-[#002584] font-mono text-[11px] font-medium">12 readings</span>
+            </div>
+            <p id="exp6-res-lambda" class="font-display text-4xl font-bold text-[#00288E] mono">5443 &Aring;</p>
+            <p id="exp6-res-lambda-nm" class="font-mono text-xs text-[#444653]">544.30 nm</p>
+          </article>
+
+          <!-- Secondary KPIs Grid (2 Cols) -->
+          <div class="grid grid-cols-2 gap-4">
+            <article class="bg-white border border-[#C4C5D5] rounded-lg p-4 ambient-card flex flex-col gap-1">
+              <span class="text-[11px] uppercase tracking-wider text-[#444653] font-semibold">From Graph Slope</span>
+              <p id="exp6-res-slope-lambda" class="font-headline text-2xl font-semibold text-[#1A1B22] mono">5410 &Aring;</p>
+              <p id="exp6-res-slope-val" class="font-mono text-[11px] text-[#444653]">Slope (N&middot;&lambda;) = 0.0541</p>
+            </article>
+
+            <article class="bg-white border border-[#C4C5D5] rounded-lg p-4 ambient-card flex flex-col gap-1">
+              <span class="text-[11px] uppercase tracking-wider text-[#444653] font-semibold">Error vs 532 nm</span>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <p id="exp6-res-error" class="font-headline text-2xl font-semibold text-[#006A61] mono">2.31%</p>
+                <span id="exp6-quality-badge" class="text-[11px] px-2 py-0.5 rounded-full bg-[#86F2E4] text-[#003732] font-semibold">Optimal</span>
               </div>
-              <div class="flex flex-wrap items-center gap-2">
-                <div class="text-xs text-[#18181B] flex flex-wrap items-center gap-1.5 bg-[#F5F4EF] px-2.5 py-1 rounded-lg border border-[#D6D3C9]">
-                  <span class="font-medium">N:</span>
-                  <input id="exp6-n-input" type="number" step="1" min="1" value="100" oninput="onExp6NChange(this.value)"
-                         class="w-16 px-1.5 py-0.5 text-center rounded bg-white border border-[#D6D3C9] text-[#1D4ED8] font-bold mono text-xs">
-                  <select id="exp6-n-unit" onchange="onExp6NUnitChange(this.value)" class="px-1.5 py-0.5 rounded bg-white border border-[#D6D3C9] text-[#18181B] text-xs font-medium">
-                    <option value="lpmm">lines/mm</option>
-                    <option value="lpi">lines/inch</option>
-                  </select>
-                  <span id="exp6-n-eff" class="text-[11px] text-[#57534E] font-semibold mono">N = 100 lines/mm</span>
+              <p class="font-mono text-[11px] text-[#444653]">Exact: 5320 &Aring;</p>
+            </article>
+          </div>
+
+          <!-- Dark Optical Chamber: Live Laser Diffraction Pattern -->
+          <article class="flex-1 bg-white border border-[#C4C5D5] rounded-lg p-4 ambient-card flex flex-col justify-between gap-3">
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center gap-1.5">
+                <i data-lucide="scan-line" class="w-4 h-4 text-[#006A61]"></i>
+                <h3 class="text-sm font-semibold text-[#1A1B22]">Live Laser Diffraction Pattern</h3>
+              </div>
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <p class="text-xs text-[#444653]">Symmetrical spots (-n to +n) from live d₁, d₂</p>
+                <div role="tablist" class="inline-flex items-center p-0.5 rounded bg-[#EEEDF7] border border-[#C4C5D5] gap-0.5 shrink-0">
+                  <button id="exp6-strip-btn-0" onclick="setExp6StripSet(0)" class="px-2 py-1 rounded-sm text-[11px] font-semibold bg-[#00288E] text-white transition">Set 1</button>
+                  <button id="exp6-strip-btn-1" onclick="setExp6StripSet(1)" class="px-2 py-1 rounded-sm text-[11px] font-semibold text-[#444653] hover:text-[#1A1B22] transition">Set 2</button>
+                  <button id="exp6-strip-btn-2" onclick="setExp6StripSet(2)" class="px-2 py-1 rounded-sm text-[11px] font-semibold text-[#444653] hover:text-[#1A1B22] transition">Set 3</button>
                 </div>
-                <button onclick="resetExp6Data()" class="px-2.5 py-1 rounded-lg bg-[#ECEAE2] hover:bg-[#E2DFD5] text-xs font-medium text-[#18181B] border border-[#D6D3C9] transition">
-                  Reset Photo Data
-                </button>
               </div>
             </div>
 
-            <div class="overflow-x-auto">
-              <table class="w-full text-center text-xs border border-[#D6D3C9] rounded-lg overflow-hidden">
-                <thead class="text-[10px] uppercase bg-[#ECEAE2] text-[#57534E] border-b border-[#D6D3C9]">
-                  <tr>
-                    <th class="py-2 px-1.5 border-r border-[#D6D3C9]">SL</th>
-                    <th class="py-2 px-1.5 border-r border-[#D6D3C9]">D (mm)</th>
-                    <th class="py-2 px-1.5">n</th>
-                    <th class="py-2 px-1.5">d₁ (mm)</th>
-                    <th class="py-2 px-1.5">d₂ (mm)</th>
-                    <th class="py-2 px-1.5">d</th>
-                    <th class="py-2 px-1.5">sin &theta;</th>
-                    <th class="py-2 px-1.5 text-[#1D4ED8]">&lambda; (&Aring;)</th>
-                  </tr>
-                </thead>
-                <tbody id="exp6-table-body" class="bg-white"></tbody>
-              </table>
+            <div class="bg-[#0B1316] rounded-md px-3 py-4 flex flex-col items-center justify-center gap-2">
+              <div id="exp6-laser-strip" class="relative w-full h-14 overflow-hidden"></div>
+              <p id="exp6-laser-readout" class="font-mono text-[11px] text-[#ECFDF5]/80">Screen Distance D = 243 mm &bull; &lambda; = 532 nm Green</p>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- LOWER WORKBENCH: 7-Col Editable Table I + 5-Col Lab Notebook Calculations -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left 7 Cols: Editable Table I -->
+        <article class="lg:col-span-7 bg-white border border-[#C4C5D5] rounded-lg p-4 sm:p-5 ambient-card space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h3 class="font-headline text-base sm:text-lg font-semibold text-[#1A1B22]">TABLE I: Observations (Editable)</h3>
+              <p class="text-xs text-[#444653]">Measure d₁ &amp; d₂ from central spot n = 0 (mm)</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="inline-flex flex-wrap items-center gap-1.5 px-2.5 py-1.5 rounded bg-[#F4F2FC] border border-[#C4C5D5] text-xs">
+                <span class="font-mono text-[#444653]">N:</span>
+                <input id="exp6-n-input" type="number" step="1" min="1" value="100" oninput="onExp6NChange(this.value)"
+                       class="w-16 px-1.5 py-0.5 text-center rounded-sm bg-white border border-[#C4C5D5] text-[#00288E] font-semibold mono text-xs">
+                <select id="exp6-n-unit" onchange="onExp6NUnitChange(this.value)" class="px-1.5 py-0.5 rounded-sm bg-white border border-[#C4C5D5] text-[#1A1B22] text-xs font-medium">
+                  <option value="lpmm">lines/mm</option>
+                  <option value="lpi">lines/inch</option>
+                </select>
+                <span id="exp6-n-eff" class="text-[11px] text-[#444653] font-mono">N = 100 lines/mm</span>
+              </div>
+              <button onclick="resetExp6Data()" class="px-3 py-2 rounded bg-white hover:bg-[#F4F2FC] text-xs font-semibold text-[#1A1B22] border border-[#C4C5D5] transition">
+                Reset Photo Data
+              </button>
             </div>
           </div>
-        </div>
+
+          <div class="w-full overflow-x-auto rounded border border-[#C4C5D5] bg-white">
+            <table class="w-full text-center text-xs border-collapse">
+              <thead class="text-[11px] uppercase bg-[#F4F2FC] text-[#444653] border-b border-[#C4C5D5]">
+                <tr>
+                  <th class="py-2.5 px-2 border-r border-[#C4C5D5]">Sl</th>
+                  <th class="py-2.5 px-2 border-r border-[#C4C5D5]">D (mm)</th>
+                  <th class="py-2.5 px-2">n</th>
+                  <th class="py-2.5 px-2">d₁ [mm]</th>
+                  <th class="py-2.5 px-2">d₂ [mm]</th>
+                  <th class="py-2.5 px-2">d [mm]</th>
+                  <th class="py-2.5 px-2">sin &theta;</th>
+                  <th class="py-2.5 px-2 text-[#00288E]">&lambda; [&Aring;]</th>
+                </tr>
+              </thead>
+              <tbody id="exp6-table-body" class="bg-white"></tbody>
+            </table>
+          </div>
+        </article>
 
         <!-- Right 5 Cols: Lab Notebook Calculations -->
-        <div class="lg:col-span-5 bg-white border border-[#D6D3C9] rounded-xl p-4 sm:p-5 space-y-4">
-          <div class="flex items-center justify-between gap-2 border-b border-[#D6D3C9] pb-3">
+        <article class="lg:col-span-5 bg-white border border-[#C4C5D5] rounded-lg p-4 sm:p-5 ambient-card space-y-4">
+          <div class="flex items-center justify-between gap-2 border-b border-[#C4C5D5] pb-3">
             <div>
-              <h3 class="text-sm sm:text-base font-bold text-[#18181B]">Lab Notebook Calculations</h3>
-              <p class="text-[11px] text-[#57534E]">Manual Pages 21&ndash;22 &bull; Clean Copy Format</p>
+              <h3 class="font-headline text-base sm:text-lg font-semibold text-[#1A1B22]">Lab Notebook Calculations</h3>
+              <p class="text-xs text-[#444653]">Manual Pages 21&ndash;22 &bull; Clean Copy Format</p>
             </div>
-            <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-[#F5F4EF] text-[#18181B] border border-[#D6D3C9] font-semibold">&lambda; = sin &theta; / nN</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded bg-[#F4F2FC] text-[#1A1B22] border border-[#C4C5D5] font-medium">&lambda; = sin &theta; / nN</span>
           </div>
 
-          <div id="exp6-full-calculations" class="space-y-4">
-            <!-- Populated dynamically via js/exp6_calc.js -->
-          </div>
+          <div id="exp6-full-calculations" class="space-y-4"></div>
 
-          <button onclick="copyExp6ToClipboard()" class="w-full py-3.5 rounded-lg bg-[#18181B] hover:bg-[#27272A] text-white text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2">
+          <button onclick="copyExp6ToClipboard()" class="w-full py-3 rounded bg-[#00288E] hover:bg-[#1E40AF] text-white text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2">
             <i data-lucide="copy" class="w-4 h-4"></i>
             <span id="exp6-copy-btn-text">Copy Formal Lab Notebook Calculations</span>
           </button>
-        </div>
+        </article>
 
-      </div>
+      </section>
     </div><!-- END EXP 06 CONTAINER -->
 
   </main>
 
-  <footer class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pb-8 pt-2">
-    <div class="border-t border-[#D6D3C9] pt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-[#57534E]">
+  <footer class="max-w-[1360px] mx-auto px-3 sm:px-6 pb-8 pt-2">
+    <div class="border-t border-[#C4C5D5] pt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-[#444653]">
       <div>
-        Built by <a href="https://github.com/Anmolop97" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#18181B] hover:text-[#1D4ED8] transition">Anmol Kumar (@Anmolop97)</a>
+        Built by <a href="https://github.com/Anmolop97" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#1A1B22] hover:text-[#00288E] transition">Anmol Kumar (@Anmolop97)</a>
       </div>
-      <a href="https://github.com/Anmolop97/Rankers" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-medium text-[#18181B] hover:text-[#1D4ED8] transition">
+      <a href="https://github.com/Anmolop97/Rankers" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-mono font-medium text-[#1A1B22] hover:text-[#00288E] transition">
         <i data-lucide="github" class="w-3.5 h-3.5"></i>
         <span>github.com/Anmolop97/Rankers</span>
       </a>

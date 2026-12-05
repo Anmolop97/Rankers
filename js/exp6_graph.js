@@ -112,9 +112,9 @@ function selectExp6Set(setVal) {
     const btn = document.getElementById(`exp6-set-btn-${k}`);
     if (!btn) return;
     if (k === setVal) {
-      btn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#1D4ED8] text-white border border-[#1D4ED8] shadow-sm transition";
+      btn.className = "px-2.5 py-1 rounded-sm text-xs font-semibold bg-[#00288E] text-white transition";
     } else {
-      btn.className = "px-3 py-1.5 rounded-lg text-xs font-medium bg-[#ECEAE2] hover:bg-[#E2DFD5] text-[#18181B] border border-[#D6D3C9] transition";
+      btn.className = "px-2.5 py-1 rounded-sm text-xs font-semibold text-[#444653] hover:text-[#1A1B22] transition";
     }
   });
   renderExp6Canvas();

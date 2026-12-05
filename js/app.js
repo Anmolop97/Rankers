@@ -137,8 +137,8 @@ function resetZoom() {
       const hint = document.getElementById('hint-text');
 
       if (g === 'graph1') {
-        btnG1.className = "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-2 transition bg-[#1D4ED8] text-white shadow-sm";
-        btnG2.className = "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium flex items-center gap-2 transition bg-[#ECEAE2] text-[#18181B] hover:bg-[#E2DFD5] border border-[#D6D3C9]";
+        btnG1.className = "px-3.5 py-1.5 rounded-sm text-xs sm:text-sm font-semibold flex items-center gap-2 transition bg-[#00288E] text-white";
+        btnG2.className = "px-3.5 py-1.5 rounded-sm text-xs sm:text-sm font-medium flex items-center gap-2 transition text-[#444653] hover:text-[#1A1B22]";
         badge.innerText = "Graph I Active";
         title.innerHTML = `<i data-lucide="spline" class="w-4 h-4 text-emerald-400"></i><span>Graph I: R<sub>T</sub>/R<sub>300</sub> vs T (Temp Calibration Curve)</span>`;
         sub.innerText = "Scale: 1 cm = 1.0 unit on X-axis (RT / R300) • 1 cm = 200 K on Y-axis (Filament Temp T)";
@@ -155,8 +155,8 @@ function resetZoom() {
         const curZoomPct = Math.round((defaultSpan / curSpan) * 100);
         document.getElementById('zoom-level-text').innerText = `${curZoomPct}%`;
       } else {
-        btnG2.className = "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-2 transition bg-[#1D4ED8] text-white shadow-sm";
-        btnG1.className = "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium flex items-center gap-2 transition bg-[#ECEAE2] text-[#18181B] hover:bg-[#E2DFD5] border border-[#D6D3C9]";
+        btnG2.className = "px-3.5 py-1.5 rounded-sm text-xs sm:text-sm font-semibold flex items-center gap-2 transition bg-[#00288E] text-white";
+        btnG1.className = "px-3.5 py-1.5 rounded-sm text-xs sm:text-sm font-medium flex items-center gap-2 transition text-[#444653] hover:text-[#1A1B22]";
         badge.innerText = "Graph II Active";
         title.innerHTML = `<i data-lucide="line-chart" class="w-4 h-4 text-emerald-400"></i><span>Graph II: Log P vs Log T (Drag Points A &amp; B)</span>`;
         sub.innerText = "Scale: 1 cm = 0.1 on X-axis (±Log T) • 1 cm = 0.2 on Y-axis (±Log P)";
@@ -229,22 +229,22 @@ function toggleSnap() {
       if (exp === 'exp6') {
         if (sec5) sec5.classList.add('hidden');
         if (sec6) sec6.classList.remove('hidden');
-        if (tab6) tab6.className = "px-3 py-1 rounded-md text-xs font-semibold bg-[#18181B] text-white transition";
-        if (tab5) tab5.className = "px-3 py-1 rounded-md text-xs font-medium text-[#57534E] hover:text-[#18181B] transition";
+        if (tab6) tab6.className = "px-3 py-1.5 rounded-sm text-xs font-semibold bg-[#00288E] text-white transition";
+        if (tab5) tab5.className = "px-3 py-1.5 rounded-sm text-xs font-medium text-[#444653] hover:text-[#1A1B22] transition";
         if (badge) badge.innerHTML = "Exp 06 &bull; Laser Diffraction";
         if (sub) sub.innerHTML = "Wavelength of Laser Light &bull; sin &theta; vs Order n";
-        if (resetBtn) resetBtn.innerHTML = `<i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Exp 06`;
+        if (resetBtn) resetBtn.innerHTML = `<i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> <span class="hidden sm:inline">Reset Exp 06</span>`;
         if (typeof renderExp6Table === 'function') renderExp6Table();
         if (typeof executeExp6Calculation === 'function') executeExp6Calculation();
         if (typeof renderExp6Canvas === 'function') renderExp6Canvas();
       } else {
         if (sec6) sec6.classList.add('hidden');
         if (sec5) sec5.classList.remove('hidden');
-        if (tab5) tab5.className = "px-3 py-1 rounded-md text-xs font-semibold bg-[#18181B] text-white transition";
-        if (tab6) tab6.className = "px-3 py-1 rounded-md text-xs font-medium text-[#57534E] hover:text-[#18181B] transition";
+        if (tab5) tab5.className = "px-3 py-1.5 rounded-sm text-xs font-semibold bg-[#00288E] text-white transition";
+        if (tab6) tab6.className = "px-3 py-1.5 rounded-sm text-xs font-medium text-[#444653] hover:text-[#1A1B22] transition";
         if (badge) badge.innerHTML = "Exp 05 &bull; Stefan-Boltzmann";
         if (sub) sub.innerHTML = "Calibration Curve &bull; Stefan's Law Solver";
-        if (resetBtn) resetBtn.innerHTML = `<i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Optimal`;
+        if (resetBtn) resetBtn.innerHTML = `<i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> <span class="hidden sm:inline">Reset Optimal</span>`;
         renderCanvas();
       }
       if (window.lucide) lucide.createIcons();
