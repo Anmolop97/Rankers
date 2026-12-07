@@ -220,17 +220,33 @@ function toggleSnap() {
       } catch (e) {}
       const sec5 = document.getElementById('exp5-section');
       const sec6 = document.getElementById('exp6-section');
+      const secNotes = document.getElementById('notes-section');
       const tab5 = document.getElementById('exp-tab-exp5');
       const tab6 = document.getElementById('exp-tab-exp6');
+      const tabNotes = document.getElementById('exp-tab-notes');
       const badge = document.getElementById('header-exp-badge');
       const sub = document.getElementById('header-exp-subtitle');
       const resetBtn = document.getElementById('header-reset-btn');
 
-      if (exp === 'exp6') {
-        if (sec5) sec5.classList.add('hidden');
+      const activeTabCls = "px-3 py-1.5 rounded-sm text-xs font-semibold bg-[#00288E] text-white transition";
+      const idleTabCls = "px-3 py-1.5 rounded-sm text-xs font-medium text-[#444653] hover:text-[#1A1B22] transition";
+
+      if (sec5) sec5.classList.add('hidden');
+      if (sec6) sec6.classList.add('hidden');
+      if (secNotes) secNotes.classList.add('hidden');
+      if (tab5) tab5.className = idleTabCls;
+      if (tab6) tab6.className = idleTabCls;
+      if (tabNotes) tabNotes.className = idleTabCls;
+
+      if (exp === 'notes') {
+        if (secNotes) secNotes.classList.remove('hidden');
+        if (tabNotes) tabNotes.className = activeTabCls;
+        if (badge) badge.innerHTML = "Notes &amp; Viva Revision";
+        if (sub) sub.innerHTML = "Concept Clarity &bull; Formula Sheet &bull; Viva Priority List";
+        if (typeof renderNotesSection === 'function') renderNotesSection();
+      } else if (exp === 'exp6') {
         if (sec6) sec6.classList.remove('hidden');
-        if (tab6) tab6.className = "px-3 py-1.5 rounded-sm text-xs font-semibold bg-[#00288E] text-white transition";
-        if (tab5) tab5.className = "px-3 py-1.5 rounded-sm text-xs font-medium text-[#444653] hover:text-[#1A1B22] transition";
+        if (tab6) tab6.className = activeTabCls;
         if (badge) badge.innerHTML = "Exp 06 &bull; Laser Diffraction";
         if (sub) sub.innerHTML = "Wavelength of Laser Light &bull; sin &theta; vs Order n";
         if (resetBtn) resetBtn.innerHTML = `<i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> <span class="hidden sm:inline">Reset Exp 06</span>`;
@@ -238,10 +254,8 @@ function toggleSnap() {
         if (typeof executeExp6Calculation === 'function') executeExp6Calculation();
         if (typeof renderExp6Canvas === 'function') renderExp6Canvas();
       } else {
-        if (sec6) sec6.classList.add('hidden');
         if (sec5) sec5.classList.remove('hidden');
-        if (tab5) tab5.className = "px-3 py-1.5 rounded-sm text-xs font-semibold bg-[#00288E] text-white transition";
-        if (tab6) tab6.className = "px-3 py-1.5 rounded-sm text-xs font-medium text-[#444653] hover:text-[#1A1B22] transition";
+        if (tab5) tab5.className = activeTabCls;
         if (badge) badge.innerHTML = "Exp 05 &bull; Stefan-Boltzmann";
         if (sub) sub.innerHTML = "Calibration Curve &bull; Stefan's Law Solver";
         if (resetBtn) resetBtn.innerHTML = `<i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> <span class="hidden sm:inline">Reset Optimal</span>`;
@@ -436,9 +450,11 @@ window.addEventListener('load', () => {
       // Restore active experiment (URL hash or localStorage)
       try {
         let initialExp = 'exp5';
-        if (window.location && window.location.hash === '#exp6') initialExp = 'exp6';
-        else if (typeof localStorage !== 'undefined' && localStorage.getItem('rankers_active_exp') === 'exp6') initialExp = 'exp6';
-        if (initialExp === 'exp6') switchExperiment('exp6');
+        const h = window.location ? window.location.hash : '';
+        const saved = typeof localStorage !== 'undefined' ? localStorage.getItem('rankers_active_exp') : '';
+        if (h === '#exp6' || (!h && saved === 'exp6')) initialExp = 'exp6';
+        else if (h === '#notes' || (!h && saved === 'notes')) initialExp = 'notes';
+        if (initialExp !== 'exp5') switchExperiment(initialExp);
       } catch (e) {}
     });
 

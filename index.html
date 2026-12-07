@@ -35,6 +35,9 @@
           <button role="tab" id="exp-tab-exp6" onclick="switchExperiment('exp6')" class="px-3 py-1.5 rounded-sm text-xs font-medium text-[#444653] hover:text-[#1A1B22] transition">
             Exp 06 (Laser)
           </button>
+          <button role="tab" id="exp-tab-notes" onclick="switchExperiment('notes')" class="px-3 py-1.5 rounded-sm text-xs font-medium text-[#444653] hover:text-[#1A1B22] transition">
+            Notes &amp; Viva
+          </button>
         </div>
 
         <button id="header-reset-btn" onclick="resetActiveExperiment()" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded bg-white border border-[#C4C5D5] text-[#1A1B22] text-xs font-semibold hover:bg-[#F4F2FC] transition">
@@ -520,6 +523,30 @@
       </section>
     </div><!-- END EXP 06 CONTAINER -->
 
+    <!-- ==================== NOTES & VIVA REVISION CONTAINER ==================== -->
+    <div id="notes-section" class="hidden space-y-5">
+      <div class="bg-white border border-[#C4C5D5] rounded-lg p-3 sm:p-4 ambient-card flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <div role="tablist" class="inline-flex items-center p-1 rounded bg-[#EEEDF7] border border-[#C4C5D5] gap-1">
+            <button id="notes-exp-btn-5" onclick="switchNotesExp('exp5')" class="px-3 py-1.5 rounded-sm text-xs font-semibold bg-[#00288E] text-white transition">Exp 05</button>
+            <button id="notes-exp-btn-6" onclick="switchNotesExp('exp6')" class="px-3 py-1.5 rounded-sm text-xs font-medium text-[#444653] hover:text-[#1A1B22] transition">Exp 06</button>
+          </div>
+          <div role="tablist" class="inline-flex items-center p-1 rounded bg-[#EEEDF7] border border-[#C4C5D5] gap-1">
+            <button id="notes-view-notes" onclick="switchNotesView('notes')" class="px-3 py-1.5 rounded-sm text-xs font-semibold bg-[#00288E] text-white transition">Concept Notes</button>
+            <button id="notes-view-viva" onclick="switchNotesView('viva')" class="px-3 py-1.5 rounded-sm text-xs font-medium text-[#444653] hover:text-[#1A1B22] transition">Viva Questions</button>
+          </div>
+        </div>
+        <div id="notes-priority-bar" class="flex flex-wrap items-center gap-1.5">
+          <button id="notes-prio-all" onclick="filterNotesPriority('all')" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#00288E] text-white transition">All</button>
+          <button id="notes-prio-must" onclick="filterNotesPriority('must')" class="px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-[#C4C5D5] text-[#444653] hover:text-[#1A1B22] transition">Must Know</button>
+          <button id="notes-prio-important" onclick="filterNotesPriority('important')" class="px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-[#C4C5D5] text-[#444653] hover:text-[#1A1B22] transition">Important</button>
+          <button id="notes-prio-extra" onclick="filterNotesPriority('extra')" class="px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-[#C4C5D5] text-[#444653] hover:text-[#1A1B22] transition">Extra</button>
+        </div>
+      </div>
+
+      <div id="notes-content-area" class="space-y-5"></div>
+    </div><!-- END NOTES CONTAINER -->
+
   </main>
 
   <footer class="max-w-[1360px] mx-auto px-3 sm:px-6 pb-8 pt-2">
@@ -543,5 +570,6 @@
   <script src="js/calculations.js"></script>
   <script src="js/exp6_graph.js"></script>
   <script src="js/exp6_calc.js"></script>
+  <script src="js/notes.js"></script>
 </body>
 </html>
